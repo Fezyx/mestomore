@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { Button } from '../components/Button';
@@ -13,6 +13,7 @@ import {
   randomCategoryIds,
 } from '../game/data';
 import { buildSheetsHtml } from '../game/pdf';
+import { openHtmlInNewTab } from '../game/printWeb';
 import { colors, radius, space, text } from '../theme';
 import { SheetOptions } from '../types';
 
@@ -54,6 +55,7 @@ function ToggleRow({
 
 export function PapersScreen({ options, onChange }: Props) {
   const [busy, setBusy] = useState<Busy>(null);
+  const isWeb = Platform.OS === 'web';
   const categories = pickCategories(options.categoryIds);
 
   const toggleCategory = (id: string) => {
@@ -69,6 +71,18 @@ export function PapersScreen({ options, onChange }: Props) {
 
   const generatePdf = async () => {
     if (busy) return;
+    if (isWeb) {
+      // V prohlížeči nejde PDF vyrobit "potichu" – otevřeme archy v nové kartě,
+      // kde je tlačítko Tisk / uložit do PDF (tiskárna prohlížeče umí Uložit jako PDF).
+      const opened = openHtmlInNewTab(buildSheetsHtml(options, { toolbar: true }));
+      if (!opened) {
+        Alert.alert(
+          'Nová karta se neotevřela',
+          'Prohlížeč zablokoval vyskakovací okno. Povol ho pro tuhle stránku a zkus to znovu.',
+        );
+      }
+      return;
+    }
     setBusy('pdf');
     try {
       const { uri } = await Print.printToFileAsync({ html: buildSheetsHtml(options) });
@@ -189,23 +203,36 @@ export function PapersScreen({ options, onChange }: Props) {
         <Text style={styles.summary}>
           {options.sheets}× papír A4 · {categories.length} kategorií · {options.rows} řádků na papíře
         </Text>
+        {isWeb ? (
+          <Text style={styles.webHint}>
+            V prohlížeči se archy otevřou v nové kartě – tam klepni na „Tisk / uložit do PDF“.
+          </Text>
+        ) : null}
       </ScrollView>
 
       <View style={styles.footer}>
         <Button
-          label={busy === 'pdf' ? 'Generuji PDF…' : 'Vygenerovat PDF'}
+          label={
+            isWeb
+              ? 'Papíry A4 – tisk / PDF'
+              : busy === 'pdf'
+                ? 'Generuji PDF…'
+                : 'Vygenerovat PDF'
+          }
           emoji="📄"
           onPress={generatePdf}
           disabled={!canPrint || busy !== null}
         />
-        <Button
-          label={busy === 'tisk' ? 'Otevírám tisk…' : 'Rovnou vytisknout'}
-          emoji="🖨️"
-          variant="secondary"
-          onPress={printDirect}
-          disabled={!canPrint || busy !== null}
-          style={styles.printButton}
-        />
+        {isWeb ? null : (
+          <Button
+            label={busy === 'tisk' ? 'Otevírám tisk…' : 'Rovnou vytisknout'}
+            emoji="🖨️"
+            variant="secondary"
+            onPress={printDirect}
+            disabled={!canPrint || busy !== null}
+            style={styles.printButton}
+          />
+        )}
       </View>
     </View>
   );
@@ -314,6 +341,11 @@ const styles = StyleSheet.create({
     ...text.small,
     textAlign: 'center',
     fontWeight: '700',
+  },
+  webHint: {
+    ...text.small,
+    textAlign: 'center',
+    lineHeight: 18,
   },
   footer: {
     padding: space(4),

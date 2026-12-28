@@ -63,4 +63,23 @@ describe('buildSheetsHtml', () => {
     expect(html).toContain('@page');
     expect(html).toContain('A4');
   });
+
+  it('bez volby toolbar neobsahuje lištu pro prohlížeč', () => {
+    const html = buildSheetsHtml(BASE);
+    expect(html).not.toContain('class="toolbar"');
+    expect(html).not.toContain('window.print()');
+    expect(html).not.toContain('@media screen');
+  });
+
+  it('s volbou toolbar přidá tlačítko Tisk, které se na papíře skryje', () => {
+    const html = buildSheetsHtml(BASE, { toolbar: true });
+    expect(count(html, 'class="toolbar"')).toBe(1);
+    expect(html).toContain('window.print()');
+    expect(html).toContain('Tisk / uložit do PDF');
+    expect(html).toContain('@media print { .toolbar { display: none !important; } }');
+    expect(html).toContain('@media screen');
+    // lišta je jen jedna, archy zůstaly oba
+    expect(count(html, '<section class="sheet">')).toBe(2);
+    expect(html.indexOf('class="toolbar"')).toBeLessThan(html.indexOf('<section class="sheet">'));
+  });
 });

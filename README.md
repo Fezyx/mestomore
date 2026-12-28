@@ -20,12 +20,44 @@ Postavené v **Expo (React Native) + TypeScript**, běží na Androidu i iOS (Ex
 3. V terminálu se objeví QR kód – naskenuj ho Expo Go (Android) nebo foťákem (iOS) a aplikace se otevře.
    Telefon a počítač musí být na stejné Wi-Fi.
 
+> **Pozn.:** v tomhle režimu appka běží jen dokud je na počítači spuštěný `npm start`.
+> Chceš-li ji mít v telefonu bez počítače, použij webovou verzi (viz níže).
+
+## Web (bez počítače, jako běžná stránka)
+
+Appka umí běžet i v prohlížeči – na telefonu i na desktopu. Na webu tlačítko **Papíry A4 – tisk / PDF**
+otevře archy v nové kartě; tam klepneš na **Tisk / uložit do PDF** a v tiskárně prohlížeče zvolíš
+tiskárnu nebo „Uložit jako PDF“. Na iPhonu je „Uložit jako PDF“ v nabídce Sdílet po otevření tisku.
+
+### Lokálně
+
+```bash
+npm run build:web     # vytvoří statickou verzi do složky dist/
+```
+
+### Nasazení zdarma (Vercel z GitHubu, stejně jako Pokeset)
+
+1. Nahraj projekt na GitHub (repo může být klidně soukromé):
+
+   ```bash
+   git remote add origin https://github.com/<uživatel>/mestomore.git
+   git push -u origin master
+   ```
+
+2. Na [vercel.com](https://vercel.com) → **Add New → Project** → vyber ten GitHub repozitář → **Import**.
+   Nic dalšího nastavovat nemusíš, `vercel.json` už říká, že se má spustit `npm run build:web`
+   a publikovat složka `dist`. Po chvíli dostaneš adresu typu `mestomore.vercel.app`.
+3. Adresu si otevři v telefonu a přidej si ji na plochu (Chrome: ⋮ → „Přidat na plochu“,
+   Safari: Sdílet → „Přidat na plochu“) – chová se to pak jako appka.
+4. Každý `git push` automaticky spustí nové nasazení.
+
 ## Jak se to používá
 
 ### 1. Papíry
 - Vyber počet hráčů, počet řádků (kol) na papíře a volitelně i sloupec „Písmeno“ nebo řádek „Hráč:“.
-- Vyber kategorie – buď ručně, nebo nech zaškrtnout **Náhodný výběr** (vybere se 5 kategorií).
+- Vyber kategorie – buď ručně, nebo klepni na **Náhodný výběr** (vylosuje se 4 kategorie, tedy tolik, kolik jich má klasická hra).
 - Tlačítkem **Vygenerovat PDF** vznikne A4 dokument (jeden arch na hráče), který rovnou pošleš do tisku, uložíš nebo nasdílíš.
+  Na webu se místo toho otevře nová karta s archy a tlačítkem **Tisk / uložit do PDF**.
 
 ### 2. Losování
 - Tlačítko **Losovat** roztočí osudí a vylosuje písmeno.
@@ -48,7 +80,8 @@ src/game/words.ts           – nápověda slov (ruční seznam + data z Wikidat
 src/game/words.curated.ts   – ručně udržované seznamy slov
 src/game/words.auto.ts      – generovaný seznam (viz scripts/build-words.mjs)
 src/game/text.ts            – normalizace slov (diakritika, velikost písmen)
-src/game/pdf.ts             – HTML šablona A4 papírů pro tisk/PDF
+src/game/pdf.ts             – HTML šablona A4 papírů pro tisk/PDF (volitelně lišta s tlačítkem Tisk pro web)
+src/game/printWeb.ts        – otevření vygenerovaných papírů v nové kartě prohlížeče (jen web)
 src/components/             – Button, Chip, Screen, LetterBadge, TabBar, Stepper
 src/screens/                – Papers, Draw, Drawn
 src/game/__tests__/         – jednotkové testy (Jest)
@@ -59,6 +92,7 @@ scripts/build-words.mjs     – skript, který z Wikidat vytvoří words.auto.ts
 
 ```bash
 npm start          # spustit vývojový server (Expo Go / emulátor)
+npm run build:web  # statická webová verze do dist/ (pro Vercel)
 npm test           # jednotkové testy (Jest)
 npm run lint       # ESLint
 npm run words      # přegenerovat slovní zásobu z Wikidat (words.auto.ts)

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '../components/Button';
 import { LetterBadge } from '../components/LetterBadge';
 import { pickCategories } from '../game/data';
@@ -26,9 +26,9 @@ export function DrawnScreen({
 }: Props) {
   const categories = pickCategories(categoryIds);
 
-  // Android tlačítko Zpět vrací z detailu písmene na seznam.
+  // Android tlačítko Zpět vrací z detailu písmene na seznam (na webu ho řeší prohlížeč).
   useEffect(() => {
-    if (!selectedLetter) return;
+    if (!selectedLetter || Platform.OS === 'web') return;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       onSelectLetter(null);
       return true;

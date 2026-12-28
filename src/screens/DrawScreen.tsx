@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '../components/Button';
 import { LetterBadge } from '../components/LetterBadge';
 import { LETTERS } from '../game/data';
@@ -61,17 +61,22 @@ export function DrawScreen({ drawn, onDraw, onReset, onOpenLetter }: Props) {
     setRolling(true);
   };
 
+  const doReset = () => {
+    setSpin(null);
+    onReset();
+  };
+
   const confirmReset = () => {
-    Alert.alert('Restartovat losování?', 'Vylosovaná písmena se vrátí zpátky do osudí.', [
+    const message = 'Vylosovaná písmena se vrátí zpátky do osudí.';
+    if (Platform.OS === 'web') {
+      // Alert.alert je na webu prázdná funkce, proto se ptáme prohlížeče.
+      const ok = typeof window !== 'undefined' && window.confirm(`Restartovat losování?\n\n${message}`);
+      if (ok) doReset();
+      return;
+    }
+    Alert.alert('Restartovat losování?', message, [
       { text: 'Zrušit', style: 'cancel' },
-      {
-        text: 'Restartovat',
-        style: 'destructive',
-        onPress: () => {
-          setSpin(null);
-          onReset();
-        },
-      },
+      { text: 'Restartovat', style: 'destructive', onPress: doReset },
     ]);
   };
 
