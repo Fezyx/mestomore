@@ -1,8 +1,9 @@
-import { Category } from '../types';
+import { Category, SheetOptions } from '../types';
 
 /**
  * Písmena, která mají v češtině smysl pro začátek slova.
  * Vynechaná jsou písmena, na která česky nejde začít (Q, W, X, Y, Ď, Ť, Ň, Ó, Ú, Ů…).
+ * Spřežka "Ch" samostatné písmeno v balíčku nemá, slova na Ch proto do losování nepatří.
  */
 export const LETTERS = [
   'A', 'B', 'C', 'Č', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
@@ -24,6 +25,35 @@ export const CATEGORY_CATALOG: Category[] = [
 
 export const DEFAULT_CATEGORY_IDS = ['mesto', 'jmeno', 'zvire', 'vec'];
 
-export const ROUND_SECONDS_OPTIONS = [60, 90, 120];
+/** Meze pro nastavení papírů A4 */
+export const SHEETS_LIMITS = { min: 1, max: 12 };
+export const ROWS_LIMITS = { min: 1, max: 8 };
 
-export const ROUND_COUNT_OPTIONS = [1, 3, 5];
+export const DEFAULT_SHEET_OPTIONS: SheetOptions = {
+  categoryIds: DEFAULT_CATEGORY_IDS,
+  sheets: 2,
+  rows: 5,
+  letterColumn: true,
+  playerLine: true,
+};
+
+/** Kategorie podle id, ve stejném pořadí jako v katalogu. */
+export function pickCategories(categoryIds: readonly string[]): Category[] {
+  return CATEGORY_CATALOG.filter((category) => categoryIds.includes(category.id));
+}
+
+/** Počet kategorií, které vybere "Náhodný výběr" (tolik, kolik je v klasické hře). */
+export const RANDOM_CATEGORY_COUNT = DEFAULT_CATEGORY_IDS.length;
+
+/** Náhodný výběr kategorií bez opakování (vrací id, stejně jako je ukládají papíry). */
+export function randomCategoryIds(
+  count: number = RANDOM_CATEGORY_COUNT,
+  random: () => number = Math.random,
+): string[] {
+  const pool = CATEGORY_CATALOG.map((category) => category.id);
+  for (let i = pool.length - 1; i > 0; i -= 1) {
+    const j = Math.min(i, Math.floor(random() * (i + 1)));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, Math.max(0, Math.min(count, pool.length)));
+}

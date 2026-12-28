@@ -4,6 +4,8 @@
   "main": "index.ts",
   "dependencies": {
     "expo": "~58.1.5",
+    "expo-print": "~58.0.9",
+    "expo-sharing": "~58.0.25",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
     "react-native": "0.88.2",
@@ -24,7 +26,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "jest",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "words": "node scripts/build-words.mjs"
   },
   "jest": {
     "preset": "jest-expo"

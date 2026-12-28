@@ -1,0 +1,61 @@
+import {
+  CATEGORY_CATALOG,
+  DEFAULT_CATEGORY_IDS,
+  LETTERS,
+  RANDOM_CATEGORY_COUNT,
+  pickCategories,
+  randomCategoryIds,
+} from '../data';
+
+describe('LETTERS', () => {
+  it('neobsahuje písmena, na která se česky nezačíná', () => {
+    for (const letter of ['Q', 'W', 'X', 'Y', 'Ď', 'Ť', 'Ň', 'Ó', 'Ú', 'Ů']) {
+      expect(LETTERS).not.toContain(letter);
+    }
+  });
+
+  it('neobsahuje spřežku Ch ani duplicity', () => {
+    expect(LETTERS).not.toContain('Ch');
+    expect(new Set(LETTERS).size).toBe(LETTERS.length);
+  });
+
+  it('obsahuje česká písmena včetně Č, Ř, Š, Ž', () => {
+    for (const letter of ['A', 'Č', 'Ř', 'Š', 'Ž']) {
+      expect(LETTERS).toContain(letter);
+    }
+  });
+});
+
+describe('pickCategories', () => {
+  it('vrací kategorie v pořadí katalogu', () => {
+    const picked = pickCategories(['zpevak', 'mesto', 'neexistuje']);
+    expect(picked.map((category) => category.id)).toEqual(['mesto', 'zpevak']);
+  });
+
+  it('neznámá id ignoruje', () => {
+    expect(pickCategories([])).toEqual([]);
+  });
+});
+
+describe('randomCategoryIds', () => {
+  it('vybere zadaný počet navzájem různých kategorií z katalogu', () => {
+    const ids = randomCategoryIds();
+    expect(ids).toHaveLength(RANDOM_CATEGORY_COUNT);
+    expect(new Set(ids).size).toBe(ids.length);
+    const known = CATEGORY_CATALOG.map((category) => category.id);
+    for (const id of ids) expect(known).toContain(id);
+  });
+
+  it('výchozí výběr odpovídá klasické čtveřici kategorií', () => {
+    expect(randomCategoryIds().length).toBe(DEFAULT_CATEGORY_IDS.length);
+  });
+
+  it('víc kategorií, než je v katalogu, vrátí celý katalog', () => {
+    const ids = randomCategoryIds(999, () => 0.5);
+    expect(ids).toHaveLength(CATEGORY_CATALOG.length);
+  });
+
+  it('nula kategorií vrátí prázdné pole', () => {
+    expect(randomCategoryIds(0, () => 0.5)).toEqual([]);
+  });
+});

@@ -1,38 +1,21 @@
-export type Player = {
-  id: string;
-  name: string;
-};
-
 export type Category = {
   id: string;
   label: string;
   emoji: string;
 };
 
-/** playerId -> categoryId -> text */
-export type AnswerMap = Record<string, Record<string, string>>;
-
-export type AnswerStatus = 'empty' | 'invalid' | 'unique' | 'shared';
-
-export type CategoryResult = {
-  playerId: string;
-  playerName: string;
-  text: string;
-  status: AnswerStatus;
-  points: number;
-};
-
-export type RoundRecord = {
-  index: number;
-  letter: string;
-  answers: AnswerMap;
-  invalidKeys: Record<string, boolean>;
-  scores: Record<string, number>;
-};
-
-export type GameConfig = {
-  players: Player[];
+/** Nastavení tisku papírů A4 */
+export type SheetOptions = {
+  /** id vybraných kategorií (sloupce tabulky) */
   categoryIds: string[];
-  roundSeconds: number;
-  totalRounds: number;
+  /** počet papírů = počet hráčů */
+  sheets: number;
+  /** počet řádků na papíře = počet kol */
+  rows: number;
+  /** první sloupec pro zápis vylosovaného písmene */
+  letterColumn: boolean;
+  /** řádek "Hráč: ____" nad tabulkou */
+  playerLine: boolean;
 };
+
+export type TabKey = 'papiry' | 'losovani' | 'vylosovana';
