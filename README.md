@@ -41,7 +41,7 @@ GitHub Pages a v telefonu se dá „Přidat na plochu“ – přesně jako OOPP.
 
    ```bash
    git remote add origin https://github.com/<uživatel>/mestomore.git
-   git push -u origin master
+   git push -u origin main
    ```
 
 3. Na GitHubu otevři repozitář → **Settings → Pages** → v sekci **Build and deployment** zvol
@@ -49,7 +49,7 @@ GitHub Pages a v telefonu se dá „Přidat na plochu“ – přesně jako OOPP.
    jakmile zapneš Pages, nasadí se i starší runy.)
 4. Za chvíli je appka na `https://<uživatel>.github.io/mestomore/`. V telefonu ji otevři a
    přidej si ji na plochu (Chrome: ⋮ → „Přidat na plochu“, Safari: Sdílet → „Přidat na plochu“).
-5. Každý další `git push` na `master` automaticky sestaví a nasadí novou verzi.
+5. Každý další `git push` na `main` automaticky sestaví a nasadí novou verzi.
 
 ### Lokálně (pro kontrolu)
 
