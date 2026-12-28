@@ -119,13 +119,16 @@ export function DrawScreen({ drawn, onDraw, onReset, onOpenLetter }: Props) {
       </View>
 
       {drawn.length > 0 ? (
-        <Button
-          label="Restart losování"
-          emoji="♻️"
-          variant="danger"
-          onPress={confirmReset}
-          style={styles.resetButton}
-        />
+        <View style={styles.resetWrap}>
+          <Button
+            label="Restart losování"
+            emoji="♻️"
+            variant="danger"
+            onPress={confirmReset}
+            style={styles.resetButton}
+          />
+          <Text style={styles.resetHint}>Obnoví celou hru – všechna písmena zpět do osudí.</Text>
+        </View>
       ) : null}
     </ScrollView>
   );
@@ -164,7 +167,17 @@ const styles = StyleSheet.create({
   secondaryButton: {
     minHeight: 48,
   },
+  resetWrap: {
+    marginTop: space(12),
+    gap: space(2),
+    alignItems: 'center',
+  },
   resetButton: {
     minHeight: 48,
+    alignSelf: 'stretch',
+  },
+  resetHint: {
+    ...text.small,
+    textAlign: 'center',
   },
 });
