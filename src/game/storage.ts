@@ -4,7 +4,6 @@ import {
   CATEGORY_CATALOG,
   DEFAULT_SHEET_OPTIONS,
   MAX_CATEGORIES,
-  MIN_CATEGORIES,
   SHEETS_LIMITS,
 } from './data';
 
@@ -26,18 +25,15 @@ function sanitizeOptions(value: unknown): SheetOptions {
   const v = value as Partial<SheetOptions> | null | undefined;
   const known = new Set(CATEGORY_CATALOG.map((category) => category.id));
   const categoryIds = Array.isArray(v?.categoryIds)
-    ? v.categoryIds.filter((id): id is string => known.has(id))
-    : DEFAULT_SHEET_OPTIONS.categoryIds;
+    ? v.categoryIds.filter((id): id is string => known.has(id)).slice(0, MAX_CATEGORIES)
+    : [];
   const sheets =
     typeof v?.sheets === 'number' && Number.isFinite(v.sheets)
       ? Math.round(v.sheets)
       : DEFAULT_SHEET_OPTIONS.sheets;
 
   return {
-    categoryIds:
-      categoryIds.length >= MIN_CATEGORIES
-        ? categoryIds.slice(0, MAX_CATEGORIES)
-        : DEFAULT_SHEET_OPTIONS.categoryIds,
+    categoryIds,
     sheets: Math.min(Math.max(sheets, SHEETS_LIMITS.min), SHEETS_LIMITS.max),
   };
 }

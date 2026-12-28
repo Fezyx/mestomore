@@ -102,7 +102,7 @@ export function PapersScreen({ options, onChange }: Props) {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.hero}>
           <Text style={styles.heroEmoji}>🖨️ 📄</Text>
-          <Text style={text.h1}>Papíry A4</Text>
+          <Text style={text.h1}>Příprava hry</Text>
           <Text style={styles.heroSub}>
             Vyber kategorie a vygeneruj papíry pro hráče. Jeden papír = jeden hráč, řádky = kola.
           </Text>
@@ -133,7 +133,6 @@ export function PapersScreen({ options, onChange }: Props) {
         </View>
 
         <View style={styles.section}>
-          <Text style={text.label}>Papíry</Text>
           <View style={styles.card}>
             <Stepper
               label="Počet papírů"
@@ -149,6 +148,11 @@ export function PapersScreen({ options, onChange }: Props) {
         <Text style={styles.summary}>
           {options.sheets}× papír A4 na šířku (oboustranný) · {categories.length} kategorií
         </Text>
+        {!canPrint ? (
+          <Text style={styles.warnText}>
+            Vyber 7–9 kategorií, ať můžeš vygenerovat papíry.
+          </Text>
+        ) : null}
         {isWeb ? (
           <Text style={styles.webHint}>
             V prohlížeči se archy otevřou v nové kartě – tam klepni na „Tisk / uložit do PDF“.
@@ -247,6 +251,12 @@ const styles = StyleSheet.create({
     ...text.small,
     textAlign: 'center',
     fontWeight: '700',
+  },
+  warnText: {
+    ...text.small,
+    textAlign: 'center',
+    fontWeight: '700',
+    color: colors.danger,
   },
   webHint: {
     ...text.small,

@@ -7,7 +7,7 @@ type Tab = { key: TabKey; label: string; emoji: string };
 const TABS: Tab[] = [
   { key: 'losovani', label: 'Losování', emoji: '🎲' },
   { key: 'vylosovana', label: 'Vylosovaná', emoji: '🔤' },
-  { key: 'papiry', label: 'Papíry', emoji: '🖨️' },
+  { key: 'papiry', label: 'Příprava hry', emoji: '🖨️' },
   { key: 'sdilet', label: 'Sdílet', emoji: '📱' },
 ];
 

@@ -4,7 +4,7 @@ Pomocník pro hraní klasické papírové hry na živo:
 
 - **Losování** – osudí s písmeny, žádné písmeno se nevylosuje dvakrát (úvodní záložka).
 - **Vylosovaná** – přehled vylosovaných písmen a ke každému až 10 slov jako nápověda pro každou kategorii.
-- **Papíry** – vygeneruje A4 archy k vytištění (nebo do PDF / ke sdílení), pro každého hráče jeden.
+- **Příprava hry** – vybereš kategorie a vygeneruješ A4 archy k vytištění (nebo do PDF / ke sdílení), pro každého hráče jeden.
 - **Sdílet** – QR kód s odkazem na appku (i jako obrázek `public/qr.png`), tlačítko instalace a návod na přidání na plochu telefonu.
 
 Appka si **pamatuje stav** (vybrané kategorie, počet papírů, vylosovaná písmena i aktuální záložku) –
@@ -84,7 +84,8 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 ## Jak se to používá
 
 ### 1. Losování
-- Úvodní záložka. Tlačítko **Losovat** roztočí kolečko (~4 s) a vylosuje písmeno. Vylosované písmeno se vyřadí a už se neopakuje.
+- Úvodní záložka. Losovat jde až po výběru aspoň 7 kategorií v záložce **Příprava hry**.
+- Tlačítko **Losovat** roztočí kolečko (~4 s) a vylosuje písmeno. Vylosované písmeno se vyřadí a už se neopakuje.
 - Osudí je schované – vidíš jen „Vylosováno X z 26 · zbývá Y“. Přehled vylosovaných písmen je v záložce **Vylosovaná**.
 
 ### 2. Vylosovaná
@@ -93,9 +94,9 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 - Spřežka **Ch** se jako písmeno nelosuje a slova na ni se nenabízejí (stejně jako písmena Q, W, X, Y, Ď, Ť, Ň, Ó, Ú, Ů).
 - Kategorie **Slovo na 8 písmen** nabízí jen osmipísmenná slova, **Řeka / hora** spojuje řeky i hory do jednoho sloupce.
 
-### 3. Papíry
+### 3. Příprava hry
 - Papír je vždy **A4 na šířku**, tiskne se **oboustranně** (2 strany na hráče) a řádky vyplní celou stránku.
-- Vyber **7–9 kategorií** – sloupce se dopočítají podle jejich počtu, napravo je úzký sloupec **Body**.
+- Na začátku nejsou vybrané žádné kategorie – vyber si **7–9** (sloupce se dopočítají podle jejich počtu, napravo je úzký sloupec **Body**).
 - Klepnutí na **🎲 Náhodně (7)** vybere náhodných 7 kategorií.
 - Nastav jen počet papírů (hráčů) – počet řádků se nevybírá, řádky jsou vždy přes celou stránku.
 - Tlačítkem **Vygenerovat PDF** vznikne dokument (jeden papír na hráče), který pošleš do tisku, uložíš nebo nasdílíš.

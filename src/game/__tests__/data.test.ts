@@ -48,8 +48,9 @@ describe('randomCategoryIds', () => {
     for (const id of ids) expect(known).toContain(id);
   });
 
-  it('výchozí výběr odpovídá klasické sedmičce kategorií', () => {
-    expect(randomCategoryIds().length).toBe(DEFAULT_CATEGORY_IDS.length);
+  it('náhodný výběr odpovídá klasické sedmičce kategorií', () => {
+    expect(RANDOM_CATEGORY_COUNT).toBe(MIN_CATEGORIES);
+    expect(randomCategoryIds().length).toBe(RANDOM_CATEGORY_COUNT);
   });
 
   it('víc kategorií, než je v katalogu, vrátí celý katalog', () => {
@@ -63,9 +64,9 @@ describe('randomCategoryIds', () => {
 });
 
 describe('katalog kategorií', () => {
-  it('obsahuje alespoň 7 výchozích kategorií (klasická hra)', () => {
+  it('defaultně nejsou vybrané žádné kategorie (hráč si je vybere sám)', () => {
     expect(MIN_CATEGORIES).toBe(7);
-    expect(DEFAULT_CATEGORY_IDS).toHaveLength(MIN_CATEGORIES);
+    expect(DEFAULT_CATEGORY_IDS).toHaveLength(0);
   });
 
   it('obsahuje rozšířené kategorie a řeka je spojená s horou', () => {

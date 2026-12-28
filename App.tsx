@@ -74,6 +74,7 @@ export default function App() {
           {tab === 'losovani' ? (
             <DrawScreen
               drawn={drawn}
+              categoryIds={options.categoryIds}
               onDraw={handleDraw}
               onReset={handleReset}
               onOpenLetter={openLetter}

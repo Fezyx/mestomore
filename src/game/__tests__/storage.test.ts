@@ -34,8 +34,8 @@ describe('sanitizePersistedState', () => {
       drawn: 'nejsou-pole',
       tab: 'blabla',
     });
-    // jen "mesto" je známé → je jich málo → doplní se výchozí sedmička
-    expect(state.options.categoryIds).toHaveLength(7);
+    // "neexistuje" se vyhodí, zůstane jen "mesto"
+    expect(state.options.categoryIds).toEqual(['mesto']);
     expect(state.options.sheets).toBe(SHEETS_LIMITS.max);
     expect(state.drawn).toEqual([]);
     expect(state.tab).toBe('losovani');
@@ -43,7 +43,7 @@ describe('sanitizePersistedState', () => {
 
   it('snese i úplně prázdný vstup', () => {
     const state = sanitizePersistedState(null);
-    expect(state.options.categoryIds).toHaveLength(7);
+    expect(state.options.categoryIds).toEqual([]);
     expect(state.options.sheets).toBeGreaterThanOrEqual(SHEETS_LIMITS.min);
     expect(state.drawn).toEqual([]);
     expect(state.tab).toBe('losovani');

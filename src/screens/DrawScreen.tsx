@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '../components/Button';
 import { LetterBadge } from '../components/LetterBadge';
-import { LETTERS } from '../game/data';
+import { LETTERS, MIN_CATEGORIES } from '../game/data';
 import { drawNextLetter, drawProgress } from '../game/letters';
-import { space, text } from '../theme';
+import { colors, radius, space, text } from '../theme';
 
 /** Jak dlouho se „kolečko“ točí (cca 4 s). */
 const SPIN_DURATION_MS = 4000;
@@ -14,12 +14,14 @@ const SPIN_TICKS = Math.round(SPIN_DURATION_MS / SPIN_INTERVAL_MS);
 type Props = {
   /** už vylosovaná písmena (v pořadí losování) */
   drawn: string[];
+  /** vybrané kategorie – bez nich se nesmí losovat */
+  categoryIds: string[];
   onDraw: (letter: string) => void;
   onReset: () => void;
   onOpenLetter: (letter: string) => void;
 };
 
-export function DrawScreen({ drawn, onDraw, onReset, onOpenLetter }: Props) {
+export function DrawScreen({ drawn, categoryIds, onDraw, onReset, onOpenLetter }: Props) {
   const [rolling, setRolling] = useState(false);
   const [pending, setPending] = useState<string | null>(null);
   const [spin, setSpin] = useState<string | null>(null);
@@ -81,6 +83,7 @@ export function DrawScreen({ drawn, onDraw, onReset, onOpenLetter }: Props) {
   };
 
   const noLettersLeft = progress.remaining === 0;
+  const needsCategories = categoryIds.length < MIN_CATEGORIES;
 
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -105,7 +108,7 @@ export function DrawScreen({ drawn, onDraw, onReset, onOpenLetter }: Props) {
           label={rolling ? 'Točí se…' : current === null ? 'Vylosovat písmeno' : 'Další písmeno'}
           emoji="🎲"
           onPress={startSpin}
-          disabled={rolling || noLettersLeft}
+          disabled={rolling || noLettersLeft || needsCategories}
         />
         {current && !rolling ? (
           <Button
@@ -117,6 +120,12 @@ export function DrawScreen({ drawn, onDraw, onReset, onOpenLetter }: Props) {
           />
         ) : null}
       </View>
+
+      {needsCategories ? (
+        <Text style={styles.categoryHint}>
+          Nejdřív vyberte kategorie v záložce „Příprava hry“.
+        </Text>
+      ) : null}
 
       {drawn.length > 0 ? (
         <View style={styles.resetWrap}>
@@ -179,5 +188,17 @@ const styles = StyleSheet.create({
   resetHint: {
     ...text.small,
     textAlign: 'center',
+  },
+  categoryHint: {
+    ...text.small,
+    fontWeight: '700',
+    textAlign: 'center',
+    color: colors.danger,
+    padding: space(3),
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: colors.danger,
+    borderRadius: radius.lg,
+    backgroundColor: colors.dangerSoft,
   },
 });

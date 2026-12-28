@@ -40,15 +40,8 @@ export const MIN_CATEGORIES = 7;
 /** Horní limit – víc kategorií by se na A4 na šířku už nevešlo čitelně. */
 export const MAX_CATEGORIES = 9;
 
-export const DEFAULT_CATEGORY_IDS = [
-  'mesto',
-  'jmeno',
-  'zvire',
-  'vec',
-  'rostlina',
-  'jidlo',
-  'povolani',
-];
+/** Výchozí výběr je prázdný – hráč si kategorie vybere sám (7–9). */
+export const DEFAULT_CATEGORY_IDS: string[] = [];
 
 /** Meze pro nastavení papírů A4 */
 export const SHEETS_LIMITS = { min: 1, max: 12 };
@@ -63,8 +56,8 @@ export function pickCategories(categoryIds: readonly string[]): Category[] {
   return CATEGORY_CATALOG.filter((category) => categoryIds.includes(category.id));
 }
 
-/** Počet kategorií, které vybere "Náhodný výběr" (tolik, kolik je v klasické hře). */
-export const RANDOM_CATEGORY_COUNT = DEFAULT_CATEGORY_IDS.length;
+/** Počet kategorií, které vybere "Náhodný výběr" (klasická sedmička). */
+export const RANDOM_CATEGORY_COUNT = MIN_CATEGORIES;
 
 /** Náhodný výběr kategorií bez opakování (vrací id, stejně jako je ukládají papíry). */
 export function randomCategoryIds(
