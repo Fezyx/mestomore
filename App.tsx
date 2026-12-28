@@ -1,10 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Screen } from './src/components/Screen';
 import { TabBar } from './src/components/TabBar';
 import { DEFAULT_SHEET_OPTIONS } from './src/game/data';
+import { loadPersistedState, savePersistedState } from './src/game/storage';
 import { DrawScreen } from './src/screens/DrawScreen';
 import { DrawnScreen } from './src/screens/DrawnScreen';
 import { PapersScreen } from './src/screens/PapersScreen';
@@ -16,6 +17,31 @@ export default function App() {
   const [options, setOptions] = useState<SheetOptions>(DEFAULT_SHEET_OPTIONS);
   const [drawn, setDrawn] = useState<string[]>([]);
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+
+  // Po startu obnovíme uložený stav (vybrané kategorie, vylosovaná písmena, záložka).
+  useEffect(() => {
+    let cancelled = false;
+    loadPersistedState()
+      .then((saved) => {
+        if (cancelled || !saved) return;
+        setOptions(saved.options);
+        setDrawn(saved.drawn);
+        setTab(saved.tab);
+      })
+      .finally(() => {
+        if (!cancelled) setHydrated(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Každou změnu uložíme, aby se stav neztratil při zavření / obnovení stránky.
+  useEffect(() => {
+    if (!hydrated) return;
+    savePersistedState({ options, drawn, tab });
+  }, [hydrated, options, drawn, tab]);
 
   const handleDraw = useCallback((letter: string) => {
     setDrawn((prev) => (prev.includes(letter) ? prev : [...prev, letter]));

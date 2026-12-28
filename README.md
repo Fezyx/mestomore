@@ -7,6 +7,9 @@ Pomocník pro hraní klasické papírové hry na živo:
 - **Papíry** – vygeneruje A4 archy k vytištění (nebo do PDF / ke sdílení), pro každého hráče jeden.
 - **Sdílet** – QR kód s odkazem na appku (i jako obrázek `public/qr.png`), tlačítko instalace a návod na přidání na plochu telefonu.
 
+Appka si **pamatuje stav** (vybrané kategorie, počet papírů, vylosovaná písmena i aktuální záložku) –
+zavření stránky nebo appky nic nesmaže.
+
 K dispozici je **21 kategorií** (Město, Jméno, Zvíře, Věc, Rostlina, Jídlo, Povolání, Stát,
 Film / seriál, Zpěvák / kapela, Známá osobnost, Řeka / hora, V lese najdeš, Slovo na 8 písmen,
 Značka, Filmová / pohádková postava, Co se rozbije nejčastěji, Co bys nechtěl najít v posteli,
