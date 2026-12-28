@@ -134,17 +134,7 @@ export function PapersScreen({ options, onChange }: Props) {
         </View>
 
         <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={text.label}>Kategorie</Text>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Náhodný výběr kategorií"
-              onPress={() => onChange({ ...options, categoryIds: randomCategoryIds() })}
-              style={({ pressed }) => [styles.randomButton, pressed ? styles.pressed : null]}
-            >
-              <Text style={styles.randomLabel}>🎲 Náhodný výběr</Text>
-            </Pressable>
-          </View>
+          <Text style={text.label}>Kategorie</Text>
           <View style={styles.chips}>
             {CATEGORY_CATALOG.map((category) => (
               <Chip
@@ -155,6 +145,14 @@ export function PapersScreen({ options, onChange }: Props) {
                 onPress={() => toggleCategory(category.id)}
               />
             ))}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Náhodně vybrat 7 kategorií"
+              onPress={() => onChange({ ...options, categoryIds: randomCategoryIds() })}
+              style={({ pressed }) => [styles.randomChip, pressed ? styles.pressed : null]}
+            >
+              <Text style={styles.randomChipText}>🎲 Náhodně (7)</Text>
+            </Pressable>
           </View>
         </View>
 
@@ -261,23 +259,18 @@ const styles = StyleSheet.create({
   section: {
     gap: space(2.5),
   },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: space(2),
-  },
-  randomButton: {
-    paddingVertical: space(1.5),
-    paddingHorizontal: space(3),
+  randomChip: {
+    paddingVertical: space(2.5),
+    paddingHorizontal: space(4),
     borderRadius: radius.pill,
     borderWidth: 2,
-    borderColor: colors.primary,
-    backgroundColor: colors.primarySoft,
+    borderStyle: 'dashed',
+    borderColor: colors.accent,
+    backgroundColor: colors.accentSoft,
   },
-  randomLabel: {
-    fontSize: 13,
-    fontWeight: '800',
+  randomChipText: {
+    fontSize: 15,
+    fontWeight: '700',
     color: colors.ink,
   },
   chips: {
