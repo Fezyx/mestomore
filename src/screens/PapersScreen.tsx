@@ -7,6 +7,7 @@ import { Chip } from '../components/Chip';
 import { Stepper } from '../components/Stepper';
 import {
   CATEGORY_CATALOG,
+  MAX_CATEGORIES,
   MIN_CATEGORIES,
   SHEETS_LIMITS,
   pickCategories,
@@ -30,13 +31,16 @@ export function PapersScreen({ options, onChange }: Props) {
   const categories = pickCategories(options.categoryIds);
 
   const toggleCategory = (id: string) => {
+    const selected = options.categoryIds.includes(id);
     onChange({
       ...options,
-      categoryIds: options.categoryIds.includes(id)
-        ? options.categoryIds.length <= 1
+      categoryIds: selected
+        ? options.categoryIds.length <= MIN_CATEGORIES
           ? options.categoryIds
           : options.categoryIds.filter((c) => c !== id)
-        : [...options.categoryIds, id],
+        : options.categoryIds.length >= MAX_CATEGORIES
+          ? options.categoryIds
+          : [...options.categoryIds, id],
     });
   };
 
@@ -106,6 +110,7 @@ export function PapersScreen({ options, onChange }: Props) {
 
         <View style={styles.section}>
           <Text style={text.label}>Kategorie</Text>
+          <Text style={styles.sectionHint}>Vyber 7–9 kategorií – vybráno {options.categoryIds.length}.</Text>
           <View style={styles.chips}>
             {CATEGORY_CATALOG.map((category) => (
               <Chip
@@ -144,11 +149,6 @@ export function PapersScreen({ options, onChange }: Props) {
         <Text style={styles.summary}>
           {options.sheets}× papír A4 na šířku (oboustranný) · {categories.length} kategorií
         </Text>
-        {!canPrint ? (
-          <Text style={styles.warnText}>
-            Vyber aspoň {MIN_CATEGORIES} kategorií – teď jich máš {categories.length}.
-          </Text>
-        ) : null}
         {isWeb ? (
           <Text style={styles.webHint}>
             V prohlížeči se archy otevřou v nové kartě – tam klepni na „Tisk / uložit do PDF“.
@@ -211,6 +211,9 @@ const styles = StyleSheet.create({
   section: {
     gap: space(2.5),
   },
+  sectionHint: {
+    ...text.small,
+  },
   randomChip: {
     paddingVertical: space(2.5),
     paddingHorizontal: space(4),
@@ -244,12 +247,6 @@ const styles = StyleSheet.create({
     ...text.small,
     textAlign: 'center',
     fontWeight: '700',
-  },
-  warnText: {
-    ...text.small,
-    textAlign: 'center',
-    fontWeight: '700',
-    color: colors.danger,
   },
   webHint: {
     ...text.small,

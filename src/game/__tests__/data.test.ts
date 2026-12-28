@@ -2,6 +2,7 @@ import {
   CATEGORY_CATALOG,
   DEFAULT_CATEGORY_IDS,
   LETTERS,
+  MAX_CATEGORIES,
   MIN_CATEGORIES,
   RANDOM_CATEGORY_COUNT,
   pickCategories,
@@ -100,5 +101,11 @@ describe('katalog kategorií', () => {
 
   it('má dost kategorií na výběr sedmi a víc', () => {
     expect(CATEGORY_CATALOG.length).toBeGreaterThanOrEqual(MIN_CATEGORIES);
+  });
+
+  it('omezuje výběr na 7–9 kategorií (papír se ještě vejde čitelně)', () => {
+    expect(MIN_CATEGORIES).toBe(7);
+    expect(MAX_CATEGORIES).toBe(9);
+    expect(CATEGORY_CATALOG.length).toBeGreaterThanOrEqual(MAX_CATEGORIES);
   });
 });

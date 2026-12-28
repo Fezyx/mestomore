@@ -69,15 +69,24 @@ function buildToolbar(sheets: number): string {
   ].join('');
 }
 
+/** Velikost písma hlaviček podle počtu sloupců – čím víc kategorií, tím menší písmo. */
+function headerFontPt(count: number): number {
+  if (count >= 9) return 6.5;
+  if (count >= 8) return 7;
+  return 8;
+}
+
 function buildSheet(options: SheetOptions, side: number): string {
   const categories = pickCategories(options.categoryIds);
   const categoryPct = (100 - POINTS_COL_PCT) / Math.max(1, categories.length);
+  const headerFont = headerFontPt(categories.length);
 
   const headCells = [
     ...categories.map(
-      (category) => `<th style="width:${categoryPct.toFixed(2)}%">${escapeHtml(category.label)}</th>`,
+      (category) =>
+        `<th style="width:${categoryPct.toFixed(2)}%;font-size:${headerFont}pt">${escapeHtml(category.label)}</th>`,
     ),
-    `<th style="width:${POINTS_COL_PCT}%">Body</th>`,
+    `<th style="width:${POINTS_COL_PCT}%;font-size:${headerFont}pt">Body</th>`,
   ].join('');
 
   const cells = [

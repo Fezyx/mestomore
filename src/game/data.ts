@@ -37,6 +37,9 @@ export const CATEGORY_CATALOG: Category[] = [
 /** Klasická hra má 7 kategorií – papír vyžaduje aspoň 7. */
 export const MIN_CATEGORIES = 7;
 
+/** Horní limit – víc kategorií by se na A4 na šířku už nevešlo čitelně. */
+export const MAX_CATEGORIES = 9;
+
 export const DEFAULT_CATEGORY_IDS = [
   'mesto',
   'jmeno',

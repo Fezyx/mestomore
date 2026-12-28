@@ -92,7 +92,7 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 
 ### 3. Papíry
 - Papír je vždy **A4 na šířku**, tiskne se **oboustranně** (2 strany na hráče) a řádky vyplní celou stránku.
-- Vyber **aspoň 7 kategorií** – sloupce se dopočítají podle jejich počtu, napravo je úzký sloupec **Body**.
+- Vyber **7–9 kategorií** – sloupce se dopočítají podle jejich počtu, napravo je úzký sloupec **Body**.
 - Klepnutí na **🎲 Náhodně (7)** vybere náhodných 7 kategorií.
 - Nastav jen počet papírů (hráčů) – počet řádků se nevybírá, řádky jsou vždy přes celou stránku.
 - Tlačítkem **Vygenerovat PDF** vznikne dokument (jeden papír na hráče), který pošleš do tisku, uložíš nebo nasdílíš.
