@@ -25,8 +25,9 @@ export default function App() {
     loadPersistedState()
       .then((saved) => {
         if (cancelled || !saved) return;
-        setOptions(saved.options);
         setDrawn(saved.drawn);
+        // Bez rozehrané hry (žádná vylosovaná písmena) nevracíme staré kategorie – začíná se na prázdnu.
+        setOptions(saved.drawn.length > 0 ? saved.options : { ...saved.options, categoryIds: [] });
         setTab(saved.tab);
       })
       .finally(() => {
@@ -50,6 +51,7 @@ export default function App() {
   const handleReset = useCallback(() => {
     setDrawn([]);
     setSelectedLetter(null);
+    setOptions((prev) => ({ ...prev, categoryIds: [] }));
   }, []);
 
   /** Z obrazení písmen / losování rovnou na slova daného písmene. */
@@ -70,7 +72,7 @@ export default function App() {
       <StatusBar style="dark" />
       <Screen>
         <View style={styles.body}>
-          {tab === 'papiry' ? <PapersScreen options={options} onChange={setOptions} /> : null}
+          {tab === 'papiry' ? <PapersScreen options={options} onChange={setOptions} onRestart={handleReset} /> : null}
           {tab === 'losovani' ? (
             <DrawScreen
               drawn={drawn}

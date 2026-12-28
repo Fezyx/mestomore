@@ -21,11 +21,13 @@ import { SheetOptions } from '../types';
 type Props = {
   options: SheetOptions;
   onChange: (next: SheetOptions) => void;
+  /** restart celé hry (vylosovaná písmena + kategorie) */
+  onRestart: () => void;
 };
 
 type Busy = null | 'pdf' | 'tisk';
 
-export function PapersScreen({ options, onChange }: Props) {
+export function PapersScreen({ options, onChange, onRestart }: Props) {
   const [busy, setBusy] = useState<Busy>(null);
   const isWeb = Platform.OS === 'web';
   const categories = pickCategories(options.categoryIds);
@@ -97,6 +99,19 @@ export function PapersScreen({ options, onChange }: Props) {
 
   const canPrint = options.categoryIds.length >= MIN_CATEGORIES;
 
+  const confirmRestart = () => {
+    const message = 'Smažou se vylosovaná písmena i vybrané kategorie.';
+    if (Platform.OS === 'web') {
+      const ok = typeof window !== 'undefined' && window.confirm(`Restartovat hru?\n\n${message}`);
+      if (ok) onRestart();
+      return;
+    }
+    Alert.alert('Restartovat hru?', message, [
+      { text: 'Zrušit', style: 'cancel' },
+      { text: 'Restartovat', style: 'destructive', onPress: onRestart },
+    ]);
+  };
+
   return (
     <View style={styles.flex}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -158,6 +173,14 @@ export function PapersScreen({ options, onChange }: Props) {
             V prohlížeči se archy otevřou v nové kartě – tam klepni na „Tisk / uložit do PDF“.
           </Text>
         ) : null}
+
+        <Button
+          label="Restartovat hru"
+          emoji="♻️"
+          variant="danger"
+          onPress={confirmRestart}
+          style={styles.restartButton}
+        />
       </ScrollView>
 
       <View style={styles.footer}>
@@ -262,6 +285,10 @@ const styles = StyleSheet.create({
     ...text.small,
     textAlign: 'center',
     lineHeight: 18,
+  },
+  restartButton: {
+    marginTop: space(6),
+    minHeight: 48,
   },
   footer: {
     padding: space(4),

@@ -87,6 +87,7 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 - Úvodní záložka. Losovat jde až po výběru aspoň 7 kategorií v záložce **Příprava hry**.
 - Tlačítko **Losovat** roztočí kolečko (~4 s) a vylosuje písmeno. Vylosované písmeno se vyřadí a už se neopakuje.
 - Osudí je schované – vidíš jen „Vylosováno X z 26 · zbývá Y“. Přehled vylosovaných písmen je v záložce **Vylosovaná**.
+- **Restart losování** vrátí celou hru na začátek – smaže vylosovaná písmena i vybrané kategorie.
 
 ### 2. Vylosovaná
 - Seznam všech už vylosovaných písmen.
@@ -101,6 +102,7 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 - Nastav jen počet papírů (hráčů) – počet řádků se nevybírá, řádky jsou vždy přes celou stránku.
 - Tlačítkem **Vygenerovat PDF** vznikne dokument (jeden papír na hráče), který pošleš do tisku, uložíš nebo nasdílíš.
   Na webu se místo toho otevře nová karta s archy a tlačítkem **Tisk / uložit do PDF**.
+- Tlačítkem **Restartovat hru** smažeš vylosovaná písmena i vybrané kategorie (začneš úplně od začátku).
 
 ### 4. Sdílet
 - QR kód s odkazem na appku – naskenuj ho foťákem a otevře se v prohlížeči.
