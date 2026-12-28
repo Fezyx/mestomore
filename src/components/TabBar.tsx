@@ -5,9 +5,9 @@ import { TabKey } from '../types';
 type Tab = { key: TabKey; label: string; emoji: string };
 
 const TABS: Tab[] = [
-  { key: 'papiry', label: 'Papíry', emoji: '🖨️' },
   { key: 'losovani', label: 'Losování', emoji: '🎲' },
   { key: 'vylosovana', label: 'Vylosovaná', emoji: '🔤' },
+  { key: 'papiry', label: 'Papíry', emoji: '🖨️' },
   { key: 'sdilet', label: 'Sdílet', emoji: '📱' },
 ];
 

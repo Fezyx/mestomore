@@ -7,6 +7,12 @@ import { colors, radius, space, text } from '../theme';
 
 const SHARE_MESSAGE = `Město, jméno, zvíře, věc – papíry na hru, losovačka a nápověda slov: ${SHARE_URL}`;
 
+/** Událost prohlížeče, kterou se spouští instalace PWA na plochu (jen web). */
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+};
+
 /** Na webu zkopíruje text do schránky; vrací false, když to prohlížeč nedovolí. */
 async function copyToClipboard(value: string): Promise<boolean> {
   if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) return false;
@@ -32,8 +38,33 @@ function HintRow({ emoji, title, hint }: { emoji: string; title: string; hint: s
 
 export function ShareScreen() {
   const [copied, setCopied] = useState(false);
+  const [canInstall, setCanInstall] = useState(false);
+  const [installed, setInstalled] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const deferredPrompt = useRef<BeforeInstallPromptEvent | null>(null);
   const isWeb = Platform.OS === 'web';
+
+  // Na webu zachytíme "beforeinstallprompt", abychom instalaci spustili tlačítkem
+  // (nemusí se hledat "Přidat na plochu" v nabídce prohlížeče).
+  useEffect(() => {
+    if (!isWeb) return;
+    const onBeforeInstall = (event: Event) => {
+      event.preventDefault();
+      deferredPrompt.current = event as BeforeInstallPromptEvent;
+      setCanInstall(true);
+    };
+    const onInstalled = () => {
+      deferredPrompt.current = null;
+      setCanInstall(false);
+      setInstalled(true);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, [isWeb]);
 
   useEffect(
     () => () => {
@@ -41,6 +72,16 @@ export function ShareScreen() {
     },
     [],
   );
+
+  const installApp = useCallback(async () => {
+    const prompt = deferredPrompt.current;
+    if (!prompt) return;
+    deferredPrompt.current = null;
+    await prompt.prompt();
+    const choice = await prompt.userChoice;
+    setCanInstall(false);
+    if (choice.outcome === 'accepted') setInstalled(true);
+  }, []);
 
   const shareLink = useCallback(async () => {
     if (isWeb) {
@@ -85,6 +126,26 @@ export function ShareScreen() {
         emoji={copied ? '✅' : '🔗'}
         onPress={shareLink}
       />
+
+      {isWeb ? (
+        <View style={styles.section}>
+          <Text style={text.label}>Stáhnout hru do telefonu</Text>
+          {installed ? (
+            <View style={styles.card}>
+              <Text style={styles.installedText}>✅ Aplikace je nainstalovaná na ploše.</Text>
+            </View>
+          ) : canInstall ? (
+            <Button label="Nainstalovat jako aplikaci" emoji="📲" onPress={installApp} />
+          ) : (
+            <View style={styles.card}>
+              <Text style={styles.installHint}>
+                Prohlížeč instalaci zatím nenabízí. Použij návod níže – na Androidu (Chrome) ⋮ →
+                „Přidat na plochu“, na iPhonu (Safari) Sdílet → „Přidat na plochu“.
+              </Text>
+            </View>
+          )}
+        </View>
+      ) : null}
 
       <View style={styles.section}>
         <Text style={text.label}>Dostat appku na plochu telefonu</Text>
@@ -141,6 +202,17 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.inkSoft,
     textAlign: 'center',
+  },
+  installedText: {
+    ...text.body,
+    fontWeight: '700',
+    padding: space(4),
+    textAlign: 'center',
+  },
+  installHint: {
+    ...text.small,
+    padding: space(4),
+    lineHeight: 20,
   },
   section: {
     gap: space(2.5),

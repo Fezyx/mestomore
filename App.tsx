@@ -12,7 +12,7 @@ import { ShareScreen } from './src/screens/ShareScreen';
 import { SheetOptions, TabKey } from './src/types';
 
 export default function App() {
-  const [tab, setTab] = useState<TabKey>('papiry');
+  const [tab, setTab] = useState<TabKey>('losovani');
   const [options, setOptions] = useState<SheetOptions>(DEFAULT_SHEET_OPTIONS);
   const [drawn, setDrawn] = useState<string[]>([]);
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
