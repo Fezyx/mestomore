@@ -67,11 +67,35 @@ describe('katalog kategorií', () => {
     expect(DEFAULT_CATEGORY_IDS).toHaveLength(MIN_CATEGORIES);
   });
 
-  it('obsahuje rozšířené kategorie (osobnost, řeka, hora)', () => {
+  it('obsahuje rozšířené kategorie a řeka je spojená s horou', () => {
     const ids = CATEGORY_CATALOG.map((category) => category.id);
-    for (const id of ['osobnost', 'reka', 'hora', 'film', 'povolani']) {
+    for (const id of ['osobnost', 'reka', 'film', 'povolani']) {
       expect(ids).toContain(id);
     }
+    // řeka a hora jsou jedna kategorie
+    expect(ids).not.toContain('hora');
+  });
+
+  it('obsahuje nové kategorie (les, 8 písmen, značka, pohádka…)', () => {
+    const ids = CATEGORY_CATALOG.map((category) => category.id);
+    for (const id of [
+      'vlese',
+      'slovo8',
+      'znacka',
+      'pohadka',
+      'rozbije',
+      'postel',
+      'vlastnost',
+      'nastroj',
+      'hluk',
+    ]) {
+      expect(ids).toContain(id);
+    }
+  });
+
+  it('id kategorií jsou unikátní', () => {
+    const ids = CATEGORY_CATALOG.map((category) => category.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('má dost kategorií na výběr sedmi a víc', () => {

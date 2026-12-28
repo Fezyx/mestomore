@@ -61,21 +61,21 @@ const SOURCES = {
     ).map((r) => ({ label: r.label.value, weight: Number(r.sl.value) })),
   ],
 
-  reka: async () =>
-    (
+  // řeka a hora jsou jedna kategorie – dohromady řeky (Q4022) i hory (Q8502)
+  reka: async () => [
+    ...(
       await sparql(`SELECT ?label ?sl WHERE {
         ?item wdt:P31 wd:Q4022 ; wikibase:sitelinks ?sl ; rdfs:label ?label .
         FILTER(LANG(?label) = 'cs') FILTER(?sl > 5)
       } ORDER BY DESC(?sl) LIMIT 900`)
     ).map((r) => ({ label: r.label.value, weight: Number(r.sl.value) })),
-
-  hora: async () =>
-    (
+    ...(
       await sparql(`SELECT ?label ?sl WHERE {
         ?item wdt:P31 wd:Q8502 ; wikibase:sitelinks ?sl ; rdfs:label ?label .
         FILTER(LANG(?label) = 'cs') FILTER(?sl > 15)
       } ORDER BY DESC(?sl) LIMIT 1200`)
     ).map((r) => ({ label: r.label.value, weight: Number(r.sl.value) })),
+  ],
 };
 
 /** Podřetězce, které u dané kategorie nechceme (historické útvary apod.) */

@@ -10,8 +10,6 @@ import {
 const BASE: SheetOptions = {
   categoryIds: ['mesto', 'jmeno', 'zvire', 'vec', 'rostlina', 'jidlo', 'povolani'],
   sheets: 2,
-  letterColumn: true,
-  playerLine: true,
 };
 
 const count = (html: string, needle: string) => html.split(needle).length - 1;
@@ -41,14 +39,21 @@ describe('buildSheetsHtml', () => {
     expect(count(html, '</html>')).toBe(1);
   });
 
-  it('hlavičky jsou jen z vybraných kategorií + písmeno + body', () => {
+  it('hlavičky jsou jen z vybraných kategorií + body', () => {
     const html = buildSheetsHtml({ ...BASE, categoryIds: ['mesto', 'jidlo'], sheets: 1 });
     // sheets: 1 = oboustranný tisk, takže každá hlavička je na 2 stranách
     expect(count(html, '>Město</th>')).toBe(SIDES_PER_PLAYER);
     expect(count(html, '>Jídlo</th>')).toBe(SIDES_PER_PLAYER);
     expect(html).not.toContain('>Zvíře</th>');
-    expect(count(html, '>Písmeno</th>')).toBe(SIDES_PER_PLAYER);
     expect(count(html, '>Body</th>')).toBe(SIDES_PER_PLAYER);
+  });
+
+  it('nemá sloupec pro písmeno ani řádek na jméno hráče', () => {
+    const html = buildSheetsHtml({ ...BASE, sheets: 1 });
+    expect(html).not.toContain('>Písmeno</th>');
+    expect(html).not.toContain('class="letter"');
+    expect(html).not.toContain('Hráč:');
+    expect(html).not.toContain('class="player"');
   });
 
   it('úzký sloupec na body je v každém řádku', () => {
@@ -60,15 +65,6 @@ describe('buildSheetsHtml', () => {
     const html = buildSheetsHtml({ ...BASE, sheets: 1 });
     // na stránku: hlavička + ROWS_PER_PAGE řádků; 2 strany na hráče
     expect(count(html, '<tr>')).toBe(SIDES_PER_PLAYER * (1 + ROWS_PER_PAGE));
-  });
-
-  it('sloupec pro písmeno a řádek na hráče lze vypnout', () => {
-    const withoutLetter = buildSheetsHtml({ ...BASE, sheets: 1, letterColumn: false });
-    expect(withoutLetter).not.toContain('>Písmeno</th>');
-    expect(withoutLetter).not.toContain('class="letter"');
-
-    const withoutPlayer = buildSheetsHtml({ ...BASE, sheets: 1, playerLine: false });
-    expect(withoutPlayer).not.toContain('Hráč:');
   });
 
   it('obsahuje hlavičku hry, návod na body a označení stran', () => {

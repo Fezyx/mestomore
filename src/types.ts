@@ -10,10 +10,6 @@ export type SheetOptions = {
   categoryIds: string[];
   /** počet papírů = počet hráčů */
   sheets: number;
-  /** první sloupec pro zápis vylosovaného písmene */
-  letterColumn: boolean;
-  /** řádek "Hráč: ____" nad tabulkou */
-  playerLine: boolean;
 };
 
 export type TabKey = 'papiry' | 'losovani' | 'vylosovana' | 'sdilet';

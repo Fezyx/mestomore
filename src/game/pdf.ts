@@ -10,8 +10,7 @@ export const ROW_HEIGHT_MM = 13;
 /** Počet stran na hráče (přední + zadní = oboustranný tisk). */
 export const SIDES_PER_PLAYER = 2;
 
-/** Šířka úzkých sloupců (písmeno, body) v % šířky tabulky. */
-const LETTER_COL_PCT = 4;
+/** Šířka úzkého sloupce na body v % šířky tabulky. */
 const POINTS_COL_PCT = 5;
 
 /** Ošetří text pro vložení do HTML. */
@@ -31,12 +30,10 @@ const STYLE = `
   .sheet:last-child { page-break-after: auto; break-after: auto; }
   h1 { font-size: 16pt; margin: 0 0 2mm; letter-spacing: 0.2pt; }
   .hint { font-size: 8pt; color: #444; margin: 0 0 2.5mm; line-height: 1.3; }
-  .player { font-size: 10pt; margin: 0 0 2.5mm; font-weight: 700; }
-  .line { display: inline-block; width: 60mm; border-bottom: 0.35mm solid #111; }
   table { width: 100%; border-collapse: collapse; }
   th, td { border: 0.35mm solid #111; }
   th { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.1pt; padding: 1.5mm 0.5mm; background: #e9e9e9; }
-  td.letter, td.points { text-align: center; }
+  td.points { text-align: center; }
   td.points { background: #f4f2ec; }
   .footer { margin-top: 2mm; font-size: 7pt; color: #555; display: flex; justify-content: space-between; }
 `;
@@ -74,11 +71,9 @@ function buildToolbar(sheets: number): string {
 
 function buildSheet(options: SheetOptions, side: number): string {
   const categories = pickCategories(options.categoryIds);
-  const fixedPct = (options.letterColumn ? LETTER_COL_PCT : 0) + POINTS_COL_PCT;
-  const categoryPct = (100 - fixedPct) / Math.max(1, categories.length);
+  const categoryPct = (100 - POINTS_COL_PCT) / Math.max(1, categories.length);
 
   const headCells = [
-    options.letterColumn ? `<th style="width:${LETTER_COL_PCT}%">Písmeno</th>` : '',
     ...categories.map(
       (category) => `<th style="width:${categoryPct.toFixed(2)}%">${escapeHtml(category.label)}</th>`,
     ),
@@ -86,7 +81,6 @@ function buildSheet(options: SheetOptions, side: number): string {
   ].join('');
 
   const cells = [
-    options.letterColumn ? `<td class="letter" style="height:${ROW_HEIGHT_MM}mm"></td>` : '',
     ...categories.map(() => `<td style="height:${ROW_HEIGHT_MM}mm"></td>`),
     `<td class="points" style="height:${ROW_HEIGHT_MM}mm"></td>`,
   ].join('');
@@ -97,7 +91,6 @@ function buildSheet(options: SheetOptions, side: number): string {
     '<section class="sheet">',
     `<h1>${GAME_TITLE}</h1>`,
     '<p class="hint">Slova musí začínat vylosovaným písmenem. Unikátní slovo = 10 b, stejné slovo u víc hráčů = 5 b, neplatné = 0 b.</p>',
-    options.playerLine ? '<p class="player">Hráč: <span class="line"></span></p>' : '',
     `<table><thead><tr>${headCells}</tr></thead><tbody>${rows}</tbody></table>`,
     `<p class="footer"><span>strana ${side}/${SIDES_PER_PLAYER}</span><span>jeden řádek = jedno kolo · Body = body za kolo</span></p>`,
     '</section>',

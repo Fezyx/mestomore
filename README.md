@@ -7,8 +7,10 @@ Pomocník pro hraní klasické papírové hry na živo:
 - **Vylosovaná** – přehled vylosovaných písmen a ke každému až 10 slov jako nápověda pro každou kategorii.
 - **Sdílet** – QR kód s odkazem na appku (i jako obrázek `public/qr.png`) a návod na přidání na plochu telefonu.
 
-K dispozici je **13 kategorií** (Město, Jméno, Zvíře, Věc, Rostlina, Jídlo, Povolání, Stát,
-Film / seriál, Zpěvák / kapela, Známá osobnost, Řeka, Hora) a ke každé nápověda slov po písmenech.
+K dispozici je **21 kategorií** (Město, Jméno, Zvíře, Věc, Rostlina, Jídlo, Povolání, Stát,
+Film / seriál, Zpěvák / kapela, Známá osobnost, Řeka / hora, V lese najdeš, Slovo na 8 písmen,
+Značka, Filmová / pohádková postava, Co se rozbije nejčastěji, Co bys nechtěl najít v posteli,
+Povahová vlastnost, Nástroj / náčiní, Co dělá hluk) a ke každé nápověda slov po písmenech.
 
 Postavené v **Expo (React Native) + TypeScript**, běží na Androidu i iOS (Expo Go).
 
@@ -80,9 +82,9 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 
 ### 1. Papíry
 - Papír je vždy **A4 na šířku**, tiskne se **oboustranně** (2 strany na hráče) a řádky vyplní celou stránku.
-- Vyber **aspoň 7 kategorií** – sloupce se dopočítají podle jejich počtu. Vedle nich je úzký sloupec **Písmeno** (jde vypnout) a **Body**.
+- Vyber **aspoň 7 kategorií** – sloupce se dopočítají podle jejich počtu, napravo je úzký sloupec **Body**.
 - Klepnutí na **🎲 Náhodně (7)** vybere náhodných 7 kategorií.
-- Nastav jen počet papírů (hráčů) a volitelně řádek „Hráč:“ – počet řádků se nevybírá, řádky jsou vždy přes celou stránku.
+- Nastav jen počet papírů (hráčů) – počet řádků se nevybírá, řádky jsou vždy přes celou stránku.
 - Tlačítkem **Vygenerovat PDF** vznikne dokument (jeden papír na hráče), který pošleš do tisku, uložíš nebo nasdílíš.
   Na webu se místo toho otevře nová karta s archy a tlačítkem **Tisk / uložit do PDF**.
 
@@ -94,6 +96,7 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 - Seznam všech už vylosovaných písmen.
 - Klepnutím na písmeno se zobrazí nápověda – až 10 slov od každé zvolené kategorie začínajících na dané písmeno.
 - Spřežka **Ch** se jako písmeno nelosuje a slova na ni se nenabízejí (stejně jako písmena Q, W, X, Y, Ď, Ť, Ň, Ó, Ú, Ů).
+- Kategorie **Slovo na 8 písmen** nabízí jen osmipísmenná slova, **Řeka / hora** spojuje řeky i hory do jednoho sloupce.
 
 ### 4. Sdílet
 - QR kód s odkazem na appku – naskenuj ho foťákem a otevře se v prohlížeči.

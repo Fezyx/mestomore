@@ -22,8 +22,16 @@ export const CATEGORY_CATALOG: Category[] = [
   { id: 'film', label: 'Film / seriál', emoji: '🎬' },
   { id: 'zpevak', label: 'Zpěvák / kapela', emoji: '🎤' },
   { id: 'osobnost', label: 'Známá osobnost', emoji: '⭐' },
-  { id: 'reka', label: 'Řeka', emoji: '🌊' },
-  { id: 'hora', label: 'Hora', emoji: '⛰️' },
+  { id: 'reka', label: 'Řeka / hora', emoji: '🏞️' },
+  { id: 'vlese', label: 'V lese najdeš', emoji: '🌲' },
+  { id: 'slovo8', label: 'Slovo na 8 písmen', emoji: '🔤' },
+  { id: 'znacka', label: 'Značka', emoji: '🏷️' },
+  { id: 'pohadka', label: 'Filmová / pohádková postava', emoji: '🧚' },
+  { id: 'rozbije', label: 'Co se rozbije nejčastěji', emoji: '💥' },
+  { id: 'postel', label: 'Co bys nechtěl najít v posteli', emoji: '🛏️' },
+  { id: 'vlastnost', label: 'Povahová vlastnost', emoji: '🧠' },
+  { id: 'nastroj', label: 'Nástroj / náčiní', emoji: '🔧' },
+  { id: 'hluk', label: 'Co dělá hluk', emoji: '🔊' },
 ];
 
 /** Klasická hra má 7 kategorií – papír vyžaduje aspoň 7. */
@@ -45,8 +53,6 @@ export const SHEETS_LIMITS = { min: 1, max: 12 };
 export const DEFAULT_SHEET_OPTIONS: SheetOptions = {
   categoryIds: DEFAULT_CATEGORY_IDS,
   sheets: 2,
-  letterColumn: true,
-  playerLine: true,
 };
 
 /** Kategorie podle id, ve stejném pořadí jako v katalogu. */

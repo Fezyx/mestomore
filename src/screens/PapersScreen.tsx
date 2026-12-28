@@ -24,35 +24,6 @@ type Props = {
 
 type Busy = null | 'pdf' | 'tisk';
 
-function ToggleRow({
-  label,
-  hint,
-  value,
-  onToggle,
-}: {
-  label: string;
-  hint: string;
-  value: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <Pressable
-      accessibilityRole="switch"
-      accessibilityState={{ checked: value }}
-      onPress={onToggle}
-      style={({ pressed }) => [styles.toggleRow, pressed ? styles.pressed : null]}
-    >
-      <View style={styles.toggleLabels}>
-        <Text style={styles.toggleLabel}>{label}</Text>
-        <Text style={styles.toggleHint}>{hint}</Text>
-      </View>
-      <View style={[styles.checkbox, value ? styles.checkboxOn : null]}>
-        {value ? <Text style={styles.checkmark}>✓</Text> : null}
-      </View>
-    </Pressable>
-  );
-}
-
 export function PapersScreen({ options, onChange }: Props) {
   const [busy, setBusy] = useState<Busy>(null);
   const isWeb = Platform.OS === 'web';
@@ -170,25 +141,6 @@ export function PapersScreen({ options, onChange }: Props) {
           </View>
         </View>
 
-        <View style={styles.section}>
-          <Text style={text.label}>Na papíře</Text>
-          <View style={styles.card}>
-            <ToggleRow
-              label="Sloupec pro písmeno"
-              hint="kam se dopíše vylosované písmeno"
-              value={options.letterColumn}
-              onToggle={() => onChange({ ...options, letterColumn: !options.letterColumn })}
-            />
-            <View style={styles.divider} />
-            <ToggleRow
-              label="Řádek na jméno hráče"
-              hint="„Hráč: ______“ nad tabulkou"
-              value={options.playerLine}
-              onToggle={() => onChange({ ...options, playerLine: !options.playerLine })}
-            />
-          </View>
-        </View>
-
         <Text style={styles.summary}>
           {options.sheets}× papír A4 na šířku (oboustranný) · {categories.length} kategorií
         </Text>
@@ -285,46 +237,8 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     paddingHorizontal: space(4),
   },
-  divider: {
-    height: 1,
-    backgroundColor: colors.border,
-  },
-  toggleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space(3),
-    paddingVertical: space(3.5),
-  },
   pressed: {
     opacity: 0.7,
-  },
-  toggleLabels: {
-    flex: 1,
-    gap: 2,
-  },
-  toggleLabel: {
-    ...text.body,
-    fontWeight: '700',
-  },
-  toggleHint: text.small,
-  checkbox: {
-    width: 30,
-    height: 30,
-    borderRadius: radius.sm,
-    borderWidth: 2,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkboxOn: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-  },
-  checkmark: {
-    color: colors.onPrimary,
-    fontSize: 16,
-    fontWeight: '900',
   },
   summary: {
     ...text.small,
