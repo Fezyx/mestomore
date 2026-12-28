@@ -8,6 +8,7 @@ import { DEFAULT_SHEET_OPTIONS } from './src/game/data';
 import { DrawScreen } from './src/screens/DrawScreen';
 import { DrawnScreen } from './src/screens/DrawnScreen';
 import { PapersScreen } from './src/screens/PapersScreen';
+import { ShareScreen } from './src/screens/ShareScreen';
 import { SheetOptions, TabKey } from './src/types';
 
 export default function App() {
@@ -61,6 +62,7 @@ export default function App() {
               onGoDraw={goDraw}
             />
           ) : null}
+          {tab === 'sdilet' ? <ShareScreen /> : null}
         </View>
         <TabBar active={tab} onChange={handleChangeTab} drawnCount={drawn.length} />
       </Screen>

@@ -8,6 +8,7 @@ const TABS: Tab[] = [
   { key: 'papiry', label: 'Papíry', emoji: '🖨️' },
   { key: 'losovani', label: 'Losování', emoji: '🎲' },
   { key: 'vylosovana', label: 'Vylosovaná', emoji: '🔤' },
+  { key: 'sdilet', label: 'Sdílet', emoji: '📱' },
 ];
 
 type Props = {

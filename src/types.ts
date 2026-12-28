@@ -18,4 +18,4 @@ export type SheetOptions = {
   playerLine: boolean;
 };
 
-export type TabKey = 'papiry' | 'losovani' | 'vylosovana';
+export type TabKey = 'papiry' | 'losovani' | 'vylosovana' | 'sdilet';

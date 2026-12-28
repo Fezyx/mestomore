@@ -5,6 +5,7 @@ Pomocník pro hraní klasické papírové hry na živo:
 - **Papíry** – vygeneruje A4 archy k vytištění (nebo do PDF / ke sdílení), pro každého hráče jeden.
 - **Losování** – osudí s písmeny, žádné písmeno se nevylosuje dvakrát.
 - **Vylosovaná** – přehled vylosovaných písmen a ke každému až 10 slov jako nápověda pro každou kategorii.
+- **Sdílet** – QR kód s odkazem na appku (i jako obrázek `public/qr.png`) a návod na přidání na plochu telefonu.
 
 Postavené v **Expo (React Native) + TypeScript**, běží na Androidu i iOS (Expo Go).
 
@@ -51,6 +52,18 @@ GitHub Pages a v telefonu se dá „Přidat na plochu“ – přesně jako OOPP.
    přidej si ji na plochu (Chrome: ⋮ → „Přidat na plochu“, Safari: Sdílet → „Přidat na plochu“).
 5. Každý další `git push` na `main` automaticky sestaví a nasadí novou verzi.
 
+### Sdílecí QR kód
+
+Appka má záložku **Sdílet** s QR kódem na svoji adresu – kdo ho má v telefonu, ukáže ho
+ostatním u stolu a ti si hru jen naskenují foťákem. Stejný QR kód je i jako obrázek:
+
+- `public/qr.png` (592×592 px, vhodný i do tisku) → po nasazení na `https://<uživatel>.github.io/mestomore/qr.png`
+- `public/qr.svg` (vektorový) → `https://<uživatel>.github.io/mestomore/qr.svg`
+
+Obojí generuje `scripts/build-qr.mjs` (spouští se sám při `npm run build:web`). Když se změní
+adresa appky, uprav `SHARE_URL` v `src/game/share.ts` **a** `SHARE_URL` v `scripts/build-qr.mjs`
+a spusť `npm run qr`.
+
 ### Lokálně (pro kontrolu)
 
 ```bash
@@ -77,10 +90,14 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 - Klepnutím na písmeno se zobrazí nápověda – až 10 slov od každé zvolené kategorie začínajících na dané písmeno.
 - Spřežka **Ch** se jako písmeno nelosuje a slova na ni se nenabízejí (stejně jako písmena Q, W, X, Y, Ď, Ť, Ň, Ó, Ú, Ů).
 
+### 4. Sdílet
+- QR kód s odkazem na appku – naskenuj ho foťákem a otevře se v prohlížeči.
+- Tlačítko **Kopírovat odkaz** (na webu) / **Sdílet odkaz** (v appce) a návod, jak si appku přidat na plochu telefonu.
+
 ## Struktura projektu
 
 ```
-App.tsx                     – tři záložky (papíry / losování / vylosovaná) a sdílený stav
+App.tsx                     – čtyři záložky (papíry / losování / vylosovaná / sdílet) a sdílený stav
 src/types.ts                – datové typy (SheetOptions, TabKey, Category…)
 src/theme.ts                – barvy, radiusy, mezery, typografie (vzhled se ladí tady)
 src/game/data.ts            – písmena, katalog kategorií, limity a výchozí nastavení papíru
@@ -91,12 +108,14 @@ src/game/words.auto.ts      – generovaný seznam (viz scripts/build-words.mjs)
 src/game/text.ts            – normalizace slov (diakritika, velikost písmen)
 src/game/pdf.ts             – HTML šablona A4 papírů pro tisk/PDF (volitelně lišta s tlačítkem Tisk pro web)
 src/game/printWeb.ts        – otevření vygenerovaných papírů v nové kartě prohlížeče (jen web)
-src/components/             – Button, Chip, Screen, LetterBadge, TabBar, Stepper
-src/screens/                – Papers, Draw, Drawn
+src/game/share.ts           – adresa appky (SHARE_URL) a QR matice z knihovny toqr
+src/components/             – Button, Chip, Screen, LetterBadge, TabBar, Stepper, QrCode
+src/screens/                – Papers, Draw, Drawn, Share
 src/game/__tests__/         – jednotkové testy (Jest)
 scripts/build-words.mjs     – skript, který z Wikidat vytvoří words.auto.ts
 scripts/patch-web.mjs       – doplní PWA tagy do dist/index.html po web exportu
-public/                     – statické soubory pro web (manifest, ikony, .nojekyll)
+scripts/build-qr.mjs        – vygeneruje sdílecí QR kód (public/qr.png + public/qr.svg)
+public/                     – statické soubory pro web (manifest, ikony, QR kód, .nojekyll)
 .github/workflows/deploy.yml– GitHub Actions: build + nasazení na GitHub Pages
 ```
 
@@ -105,6 +124,7 @@ public/                     – statické soubory pro web (manifest, ikony, .noj
 ```bash
 npm start          # spustit vývojový server (Expo Go / emulátor)
 npm run build:web  # statická webová verze do dist/ (pro Vercel)
+npm run qr         # přegenerovat sdílecí QR kód (public/qr.png + public/qr.svg)
 npm test           # jednotkové testy (Jest)
 npm run lint       # ESLint
 npm run words      # přegenerovat slovní zásobu z Wikidat (words.auto.ts)
