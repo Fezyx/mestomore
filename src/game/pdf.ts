@@ -6,7 +6,7 @@ export const GAME_TITLE = 'Město, jméno, zvíře, věc';
 /** Počet řádků (kol) na stránku – vyplní celou výšku A4 na šířku. */
 export const ROWS_PER_PAGE = 13;
 /** Výška jednoho řádku tabulky v mm. */
-export const ROW_HEIGHT_MM = 13;
+export const ROW_HEIGHT_MM = 12;
 /** Počet stran na hráče (přední + zadní = oboustranný tisk). */
 export const SIDES_PER_PLAYER = 2;
 
@@ -30,9 +30,9 @@ const STYLE = `
   .sheet:last-child { page-break-after: auto; break-after: auto; }
   h1 { font-size: 16pt; margin: 0 0 2mm; letter-spacing: 0.2pt; }
   .hint { font-size: 8pt; color: #444; margin: 0 0 2.5mm; line-height: 1.3; }
-  table { width: 100%; border-collapse: collapse; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   th, td { border: 0.35mm solid #111; }
-  th { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.1pt; padding: 1.5mm 0.5mm; background: #e9e9e9; }
+  th { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.1pt; padding: 1.2mm 0.5mm; background: #e9e9e9; overflow-wrap: break-word; word-break: break-word; hyphens: auto; vertical-align: top; line-height: 1.15; }
   td.points { text-align: center; }
   td.points { background: #f4f2ec; }
   .footer { margin-top: 2mm; font-size: 7pt; color: #555; display: flex; justify-content: space-between; }

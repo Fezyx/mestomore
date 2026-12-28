@@ -48,6 +48,18 @@ describe('buildSheetsHtml', () => {
     expect(count(html, '>Body</th>')).toBe(SIDES_PER_PLAYER);
   });
 
+  it('dlouhé názvy kategorií se zalomí a sloupce zůstanou v šířce stránky', () => {
+    const html = buildSheetsHtml({
+      ...BASE,
+      categoryIds: ['mesto', 'jmeno', 'zvire', 'vec', 'rostlina', 'jidlo', 'povolani', 'stat', 'film'],
+      sheets: 1,
+    });
+    // 9 kategorií + 1 sloupec na body; oboustranný tisk = 2 strany na hráče
+    expect(count(html, '<th style="width:')).toBe(SIDES_PER_PLAYER * 10);
+    expect(html).toContain('table-layout: fixed');
+    expect(html).toContain('overflow-wrap: break-word');
+  });
+
   it('nemá sloupec pro písmeno ani řádek na jméno hráče', () => {
     const html = buildSheetsHtml({ ...BASE, sheets: 1 });
     expect(html).not.toContain('>Písmeno</th>');
