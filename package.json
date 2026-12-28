@@ -30,7 +30,7 @@
     "web": "expo start --web",
     "test": "jest",
     "lint": "expo lint",
-    "build:web": "expo export --platform web",
+    "build:web": "expo export --platform web && node scripts/patch-web.mjs",
     "words": "node scripts/build-words.mjs"
   },
   "jest": {

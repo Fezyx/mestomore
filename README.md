@@ -23,33 +23,42 @@ Postavené v **Expo (React Native) + TypeScript**, běží na Androidu i iOS (Ex
 > **Pozn.:** v tomhle režimu appka běží jen dokud je na počítači spuštěný `npm start`.
 > Chceš-li ji mít v telefonu bez počítače, použij webovou verzi (viz níže).
 
-## Web (bez počítače, jako běžná stránka)
+## Web na GitHub Pages (bez počítače, jako OOPP)
 
 Appka umí běžet i v prohlížeči – na telefonu i na desktopu. Na webu tlačítko **Papíry A4 – tisk / PDF**
 otevře archy v nové kartě; tam klepneš na **Tisk / uložit do PDF** a v tiskárně prohlížeče zvolíš
 tiskárnu nebo „Uložit jako PDF“. Na iPhonu je „Uložit jako PDF“ v nabídce Sdílet po otevření tisku.
 
-### Lokálně
+Appka je připravená jako **statická stránka + PWA** (manifest a ikony), takže se nasadí přímo na
+GitHub Pages a v telefonu se dá „Přidat na plochu“ – přesně jako OOPP. Nasazení dělá
+[GitHub Actions](.github/workflows/deploy.yml) automaticky při každém `git push`, nic se neběží na počítači.
 
-```bash
-npm run build:web     # vytvoří statickou verzi do složky dist/
-```
+### Krok za krokem
 
-### Nasazení zdarma (Vercel z GitHubu, stejně jako Pokeset)
-
-1. Nahraj projekt na GitHub (repo může být klidně soukromé):
+1. Zkontroluj `app.json` → `expo.experiments.baseUrl`. Je tam `/mestomore` – pokud svůj repozitář
+   na GitHubu pojmenuješ jinak, změň to na `/jmeno-repozitare` (lomítko na začátku i na konci).
+2. Nahraj projekt na GitHub:
 
    ```bash
    git remote add origin https://github.com/<uživatel>/mestomore.git
    git push -u origin master
    ```
 
-2. Na [vercel.com](https://vercel.com) → **Add New → Project** → vyber ten GitHub repozitář → **Import**.
-   Nic dalšího nastavovat nemusíš, `vercel.json` už říká, že se má spustit `npm run build:web`
-   a publikovat složka `dist`. Po chvíli dostaneš adresu typu `mestomore.vercel.app`.
-3. Adresu si otevři v telefonu a přidej si ji na plochu (Chrome: ⋮ → „Přidat na plochu“,
-   Safari: Sdílet → „Přidat na plochu“) – chová se to pak jako appka.
-4. Každý `git push` automaticky spustí nové nasazení.
+3. Na GitHubu otevři repozitář → **Settings → Pages** → v sekci **Build and deployment** zvol
+   **Source: GitHub Actions**. (Samotnou akci nemusíš spouštět ručně, první push už ji spustil;
+   jakmile zapneš Pages, nasadí se i starší runy.)
+4. Za chvíli je appka na `https://<uživatel>.github.io/mestomore/`. V telefonu ji otevři a
+   přidej si ji na plochu (Chrome: ⋮ → „Přidat na plochu“, Safari: Sdílet → „Přidat na plochu“).
+5. Každý další `git push` na `master` automaticky sestaví a nasadí novou verzi.
+
+### Lokálně (pro kontrolu)
+
+```bash
+npm run build:web     # expo export --platform web + doplnění PWA tagů → složka dist/
+```
+
+Statická verze v `dist/` má `.nojekyll` (kvůli složce `_expo`) a manifest/ikony, takže se dá nasadit
+i ručně (např. `npx gh-pages --nojekyll -d dist`).
 
 ## Jak se to používá
 
@@ -86,6 +95,9 @@ src/components/             – Button, Chip, Screen, LetterBadge, TabBar, Stepp
 src/screens/                – Papers, Draw, Drawn
 src/game/__tests__/         – jednotkové testy (Jest)
 scripts/build-words.mjs     – skript, který z Wikidat vytvoří words.auto.ts
+scripts/patch-web.mjs       – doplní PWA tagy do dist/index.html po web exportu
+public/                     – statické soubory pro web (manifest, ikony, .nojekyll)
+.github/workflows/deploy.yml– GitHub Actions: build + nasazení na GitHub Pages
 ```
 
 ## Příkazy

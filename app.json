@@ -23,6 +23,9 @@
       "output": "single",
       "favicon": "./assets/favicon.png"
     },
+    "experiments": {
+      "baseUrl": "/mestomore"
+    },
     "plugins": [
       "expo-sharing"
     ]
