@@ -2,6 +2,7 @@ import {
   CATEGORY_CATALOG,
   DEFAULT_CATEGORY_IDS,
   LETTERS,
+  MIN_CATEGORIES,
   RANDOM_CATEGORY_COUNT,
   pickCategories,
   randomCategoryIds,
@@ -46,7 +47,7 @@ describe('randomCategoryIds', () => {
     for (const id of ids) expect(known).toContain(id);
   });
 
-  it('výchozí výběr odpovídá klasické čtveřici kategorií', () => {
+  it('výchozí výběr odpovídá klasické sedmičce kategorií', () => {
     expect(randomCategoryIds().length).toBe(DEFAULT_CATEGORY_IDS.length);
   });
 
@@ -57,5 +58,23 @@ describe('randomCategoryIds', () => {
 
   it('nula kategorií vrátí prázdné pole', () => {
     expect(randomCategoryIds(0, () => 0.5)).toEqual([]);
+  });
+});
+
+describe('katalog kategorií', () => {
+  it('obsahuje alespoň 7 výchozích kategorií (klasická hra)', () => {
+    expect(MIN_CATEGORIES).toBe(7);
+    expect(DEFAULT_CATEGORY_IDS).toHaveLength(MIN_CATEGORIES);
+  });
+
+  it('obsahuje rozšířené kategorie (osobnost, řeka, hora)', () => {
+    const ids = CATEGORY_CATALOG.map((category) => category.id);
+    for (const id of ['osobnost', 'reka', 'hora', 'film', 'povolani']) {
+      expect(ids).toContain(id);
+    }
+  });
+
+  it('má dost kategorií na výběr sedmi a víc', () => {
+    expect(CATEGORY_CATALOG.length).toBeGreaterThanOrEqual(MIN_CATEGORIES);
   });
 });

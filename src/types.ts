@@ -10,8 +10,6 @@ export type SheetOptions = {
   categoryIds: string[];
   /** počet papírů = počet hráčů */
   sheets: number;
-  /** počet řádků na papíře = počet kol */
-  rows: number;
   /** první sloupec pro zápis vylosovaného písmene */
   letterColumn: boolean;
   /** řádek "Hráč: ____" nad tabulkou */

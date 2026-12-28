@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '../components/Button';
 import { LetterBadge } from '../components/LetterBadge';
 import { LETTERS } from '../game/data';
 import { drawNextLetter, drawProgress } from '../game/letters';
-import { colors, radius, space, text } from '../theme';
+import { space, text } from '../theme';
 
-/** Jak dlouho se "kolečko" točí (ticks × interval ≈ 1 s). */
-const SPIN_TICKS = 14;
-const SPIN_INTERVAL_MS = 70;
+/** Jak dlouho se „kolečko“ točí (cca 4 s). */
+const SPIN_DURATION_MS = 4000;
+const SPIN_INTERVAL_MS = 100;
+const SPIN_TICKS = Math.round(SPIN_DURATION_MS / SPIN_INTERVAL_MS);
 
 type Props = {
   /** už vylosovaná písmena (v pořadí losování) */
@@ -27,7 +28,6 @@ export function DrawScreen({ drawn, onDraw, onReset, onOpenLetter }: Props) {
   const progress = drawProgress(drawn);
   const current = drawn.length > 0 ? drawn[drawn.length - 1] : null;
   const shown = rolling ? spin ?? '?' : current ?? '?';
-  const drawnSet = new Set(drawn);
 
   useEffect(() => {
     if (!rolling) return;
@@ -92,7 +92,7 @@ export function DrawScreen({ drawn, onDraw, onReset, onOpenLetter }: Props) {
       </View>
 
       <View style={styles.stage}>
-        <LetterBadge letter={shown} size="xl" />
+        <LetterBadge letter={shown} size="xxl" />
         <Text style={styles.status}>
           {noLettersLeft
             ? 'Všechna písmena jsou vylosovaná'
@@ -116,40 +116,6 @@ export function DrawScreen({ drawn, onDraw, onReset, onOpenLetter }: Props) {
             style={styles.secondaryButton}
           />
         ) : null}
-      </View>
-
-      <View style={styles.section}>
-        <Text style={text.label}>Osudí</Text>
-        <View style={styles.letters}>
-          {LETTERS.map((letter) => {
-            const isDrawn = drawnSet.has(letter);
-            const isCurrent = !rolling && letter === current;
-            return (
-              <Pressable
-                key={letter}
-                accessibilityRole="button"
-                accessibilityLabel={
-                  isDrawn ? `Písmeno ${letter} – zobrazit slova` : `Písmeno ${letter} je ještě v osudí`
-                }
-                disabled={!isDrawn}
-                onPress={() => onOpenLetter(letter)}
-                style={({ pressed }) => [
-                  styles.letterTile,
-                  isDrawn ? styles.letterDrawn : null,
-                  isCurrent ? styles.letterCurrent : null,
-                  pressed ? styles.pressed : null,
-                ]}
-              >
-                <Text style={[styles.letterText, isDrawn ? styles.letterTextDrawn : null]}>
-                  {letter}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-        <Text style={styles.legend}>
-          Vybarvená písmena jsou vylosovaná – klikni na ně a uvidíš slova pro každou kategorii.
-        </Text>
       </View>
 
       {drawn.length > 0 ? (
@@ -198,49 +164,7 @@ const styles = StyleSheet.create({
   secondaryButton: {
     minHeight: 48,
   },
-  section: {
-    gap: space(2.5),
-  },
-  letters: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: space(2),
-  },
-  letterTile: {
-    width: 52,
-    height: 52,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
-    borderWidth: 2,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  letterDrawn: {
-    backgroundColor: colors.surfaceAlt,
-    borderColor: colors.surfaceAlt,
-  },
-  letterCurrent: {
-    backgroundColor: colors.primarySoft,
-    borderColor: colors.primary,
-  },
-  pressed: {
-    transform: [{ scale: 0.94 }],
-  },
-  letterText: {
-    fontSize: 20,
-    fontWeight: '900',
-    color: colors.ink,
-  },
-  letterTextDrawn: {
-    color: colors.muted,
-  },
-  legend: {
-    ...text.small,
-    lineHeight: 18,
-  },
   resetButton: {
     minHeight: 48,
   },
 });
-

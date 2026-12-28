@@ -3,7 +3,7 @@ import { colors, radius, space } from '../theme';
 
 type Props = {
   letter: string;
-  size?: 'md' | 'lg' | 'xl';
+  size?: 'md' | 'lg' | 'xl' | 'xxl';
   style?: ViewStyle;
 };
 
@@ -11,6 +11,7 @@ const SIZES = {
   md: { fontSize: 28, box: 56 },
   lg: { fontSize: 44, box: 84 },
   xl: { fontSize: 88, box: 150 },
+  xxl: { fontSize: 116, box: 200 },
 };
 
 /** Kolečko s vylosovaným písmenem. */

@@ -21,18 +21,30 @@ export const CATEGORY_CATALOG: Category[] = [
   { id: 'stat', label: 'Stát', emoji: '🗺️' },
   { id: 'film', label: 'Film / seriál', emoji: '🎬' },
   { id: 'zpevak', label: 'Zpěvák / kapela', emoji: '🎤' },
+  { id: 'osobnost', label: 'Známá osobnost', emoji: '⭐' },
+  { id: 'reka', label: 'Řeka', emoji: '🌊' },
+  { id: 'hora', label: 'Hora', emoji: '⛰️' },
 ];
 
-export const DEFAULT_CATEGORY_IDS = ['mesto', 'jmeno', 'zvire', 'vec'];
+/** Klasická hra má 7 kategorií – papír vyžaduje aspoň 7. */
+export const MIN_CATEGORIES = 7;
+
+export const DEFAULT_CATEGORY_IDS = [
+  'mesto',
+  'jmeno',
+  'zvire',
+  'vec',
+  'rostlina',
+  'jidlo',
+  'povolani',
+];
 
 /** Meze pro nastavení papírů A4 */
 export const SHEETS_LIMITS = { min: 1, max: 12 };
-export const ROWS_LIMITS = { min: 1, max: 8 };
 
 export const DEFAULT_SHEET_OPTIONS: SheetOptions = {
   categoryIds: DEFAULT_CATEGORY_IDS,
   sheets: 2,
-  rows: 5,
   letterColumn: true,
   playerLine: true,
 };

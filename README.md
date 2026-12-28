@@ -7,6 +7,9 @@ Pomocník pro hraní klasické papírové hry na živo:
 - **Vylosovaná** – přehled vylosovaných písmen a ke každému až 10 slov jako nápověda pro každou kategorii.
 - **Sdílet** – QR kód s odkazem na appku (i jako obrázek `public/qr.png`) a návod na přidání na plochu telefonu.
 
+K dispozici je **13 kategorií** (Město, Jméno, Zvíře, Věc, Rostlina, Jídlo, Povolání, Stát,
+Film / seriál, Zpěvák / kapela, Známá osobnost, Řeka, Hora) a ke každé nápověda slov po písmenech.
+
 Postavené v **Expo (React Native) + TypeScript**, běží na Androidu i iOS (Expo Go).
 
 ## Jak to spustit v telefonu
@@ -76,14 +79,15 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 ## Jak se to používá
 
 ### 1. Papíry
-- Vyber počet hráčů, počet řádků (kol) na papíře a volitelně i sloupec „Písmeno“ nebo řádek „Hráč:“.
-- Vyber kategorie – buď ručně, nebo klepni na **Náhodný výběr** (vylosuje se 4 kategorie, tedy tolik, kolik jich má klasická hra).
-- Tlačítkem **Vygenerovat PDF** vznikne A4 dokument (jeden arch na hráče), který rovnou pošleš do tisku, uložíš nebo nasdílíš.
+- Papír je vždy **A4 na šířku**, tiskne se **oboustranně** (2 strany na hráče) a řádky vyplní celou stránku.
+- Vyber **aspoň 7 kategorií** – sloupce se dopočítají podle jejich počtu. Vedle nich je úzký sloupec **Písmeno** (jde vypnout) a **Body**.
+- Nastav jen počet papírů (hráčů) a volitelně řádek „Hráč:“ – počet řádků se nevybírá, řádky jsou vždy přes celou stránku.
+- Tlačítkem **Vygenerovat PDF** vznikne dokument (jeden papír na hráče), který pošleš do tisku, uložíš nebo nasdílíš.
   Na webu se místo toho otevře nová karta s archy a tlačítkem **Tisk / uložit do PDF**.
 
 ### 2. Losování
-- Tlačítko **Losovat** roztočí osudí a vylosuje písmeno.
-- Vylosovaná písmena se z osudí vyřadí, takže se žádné neopakuje. Tlačítkem **Reset** se losování vrátí na začátek.
+- Tlačítko **Losovat** roztočí kolečko (~4 s) a vylosuje písmeno. Vylosované písmeno se vyřadí a už se neopakuje.
+- Osudí je schované – vidíš jen „Vylosováno X z 26 · zbývá Y“. Přehled vylosovaných písmen je v záložce **Vylosovaná**.
 
 ### 3. Vylosovaná
 - Seznam všech už vylosovaných písmen.

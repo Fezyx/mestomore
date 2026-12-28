@@ -7,7 +7,7 @@ import { Chip } from '../components/Chip';
 import { Stepper } from '../components/Stepper';
 import {
   CATEGORY_CATALOG,
-  ROWS_LIMITS,
+  MIN_CATEGORIES,
   SHEETS_LIMITS,
   pickCategories,
   randomCategoryIds,
@@ -120,7 +120,7 @@ export function PapersScreen({ options, onChange }: Props) {
     }
   };
 
-  const canPrint = options.categoryIds.length > 0;
+  const canPrint = options.categoryIds.length >= MIN_CATEGORIES;
 
   return (
     <View style={styles.flex}>
@@ -163,20 +163,11 @@ export function PapersScreen({ options, onChange }: Props) {
           <View style={styles.card}>
             <Stepper
               label="Počet papírů"
-              hint="jeden papír na hráče"
+              hint="jeden hráč = 1 papír, oboustranný tisk"
               value={options.sheets}
               min={SHEETS_LIMITS.min}
               max={SHEETS_LIMITS.max}
               onChange={(sheets) => onChange({ ...options, sheets })}
-            />
-            <View style={styles.divider} />
-            <Stepper
-              label="Řádků na papír"
-              hint="počet kol hry"
-              value={options.rows}
-              min={ROWS_LIMITS.min}
-              max={ROWS_LIMITS.max}
-              onChange={(rows) => onChange({ ...options, rows })}
             />
           </View>
         </View>
@@ -201,8 +192,13 @@ export function PapersScreen({ options, onChange }: Props) {
         </View>
 
         <Text style={styles.summary}>
-          {options.sheets}× papír A4 · {categories.length} kategorií · {options.rows} řádků na papíře
+          {options.sheets}× papír A4 na šířku (oboustranný) · {categories.length} kategorií
         </Text>
+        {!canPrint ? (
+          <Text style={styles.warnText}>
+            Vyber aspoň {MIN_CATEGORIES} kategorií – teď jich máš {categories.length}.
+          </Text>
+        ) : null}
         {isWeb ? (
           <Text style={styles.webHint}>
             V prohlížeči se archy otevřou v nové kartě – tam klepni na „Tisk / uložit do PDF“.
@@ -341,6 +337,12 @@ const styles = StyleSheet.create({
     ...text.small,
     textAlign: 'center',
     fontWeight: '700',
+  },
+  warnText: {
+    ...text.small,
+    textAlign: 'center',
+    fontWeight: '700',
+    color: colors.danger,
   },
   webHint: {
     ...text.small,
