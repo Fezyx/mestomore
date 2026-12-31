@@ -3,7 +3,7 @@
 Pomocník pro hraní klasické papírové hry na živo:
 
 - **Losování** – osudí s písmeny, žádné písmeno se nevylosuje dvakrát (úvodní záložka).
-- **Vylosovaná** – přehled vylosovaných písmen a ke každému až 10 slov jako nápověda pro každou kategorii.
+- **Vylosovaná** – přehled vylosovaných písmen a ke každému náhodný výběr až 15 slov jako nápověda pro každou kategorii (české názvy mají přednost).
 - **Příprava hry** – vybereš kategorie a vygeneruješ A4 archy k vytištění (nebo do PDF / ke sdílení), pro každého hráče jeden.
 - **Sdílet** – QR kód s odkazem na appku (i jako obrázek `public/qr.png`), tlačítko instalace a návod na přidání na plochu telefonu.
 
@@ -91,7 +91,7 @@ i ručně (např. `npx gh-pages --nojekyll -d dist`).
 
 ### 2. Vylosovaná
 - Seznam všech už vylosovaných písmen.
-- Klepnutím na písmeno se zobrazí nápověda – až 10 slov od každé zvolené kategorie začínajících na dané písmeno.
+- Klepnutím na písmeno se zobrazí nápověda – náhodný výběr až 15 slov od každé zvolené kategorie začínajících na dané písmeno. Pokaždé se vybere jiná sestava, české názvy mají přednost.
 - Spřežka **Ch** se jako písmeno nelosuje a slova na ni se nenabízejí (stejně jako písmena Q, W, X, Y, Ď, Ť, Ň, Ó, Ú, Ů).
 - Kategorie **Slovo na 8 písmen** nabízí jen osmipísmenná slova, **Řeka / hora** spojuje řeky i hory do jednoho sloupce.
 
@@ -117,8 +117,8 @@ src/types.ts                – datové typy (SheetOptions, TabKey, Category…)
 src/theme.ts                – barvy, radiusy, mezery, typografie (vzhled se ladí tady)
 src/game/data.ts            – písmena, katalog kategorií, limity a výchozí nastavení papíru
 src/game/letters.ts         – losování písmen bez opakování
-src/game/words.ts           – nápověda slov (ruční seznam + data z Wikidat, max 10 na písmeno)
-src/game/words.curated.ts   – ručně udržované seznamy slov
+src/game/words.ts           – nápověda slov (náhodný výběr max 15 na písmeno, české názvy mají přednost)
+src/game/words.curated.ts   – ručně udržované seznamy slov (+ CZECH_WORDS s českými názvy na přednost)
 src/game/words.auto.ts      – generovaný seznam (viz scripts/build-words.mjs)
 src/game/text.ts            – normalizace slov (diakritika, velikost písmen)
 src/game/pdf.ts             – HTML šablona A4 papírů pro tisk/PDF (volitelně lišta s tlačítkem Tisk pro web)

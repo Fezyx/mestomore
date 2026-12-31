@@ -9,16 +9,27 @@ const LETTERS = [
   'A', 'B', 'C', 'Č', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
   'N', 'O', 'P', 'R', 'Ř', 'S', 'Š', 'T', 'U', 'V', 'Z', 'Ž',
 ];
-const MAX_PER_LETTER = 10;
+// Víc slov na písmeno = pestřejší a vždy náhodná nápověda (appka jich stejně ukáže jen MAX_SUGGESTIONS).
+const MAX_PER_LETTER = 25;
 
-async function sparql(query) {
-  const res = await fetch(`${ENDPOINT}?format=json&query=${encodeURIComponent(query)}`, {
-    headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' },
-    signal: AbortSignal.timeout(120000),
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const data = await res.json();
-  return data.results.bindings;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function sparql(query, attempt = 1) {
+  try {
+    const res = await fetch(`${ENDPOINT}?format=json&query=${encodeURIComponent(query)}`, {
+      headers: { 'User-Agent': UA, Accept: 'application/sparql-results+json' },
+      signal: AbortSignal.timeout(120000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+    const data = await res.json();
+    return data.results.bindings;
+  } catch (error) {
+    // Wikidata občas vrátí 500/timeout u těžších dotazů – zkusíme to znovu.
+    if (attempt >= 4) throw error;
+    console.warn(`  dotaz selhal (${error.message.slice(0, 60)}), pokus ${attempt + 1}/4…`);
+    await sleep(4000 * attempt);
+    return sparql(query, attempt + 1);
+  }
 }
 
 /** rows: [{ label, weight }] */

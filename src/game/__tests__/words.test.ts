@@ -2,16 +2,32 @@ import { CATEGORY_CATALOG, LETTERS } from '../data';
 import { normalizeWord } from '../text';
 import { MAX_SUGGESTIONS, getWordSuggestions, lettersWithWords } from '../words';
 import { AUTO_WORDS } from '../words.auto';
-import { CURATED_WORDS } from '../words.curated';
+import { CURATED_WORDS, CZECH_WORDS } from '../words.curated';
 
 describe('getWordSuggestions', () => {
   it('vrací nejvýš MAX_SUGGESTIONS slov', () => {
     expect(getWordSuggestions('mesto', 'P')).toHaveLength(MAX_SUGGESTIONS);
   });
 
-  it('upřednostní ruční seznam před automatickým', () => {
-    const words = getWordSuggestions('jmeno', 'A');
-    expect(words[0]).toBe('Adam');
+  it('české názvy mají přednost a vždy se vejdou do výsledku', () => {
+    for (const [categoryId, letters] of Object.entries(CZECH_WORDS)) {
+      for (const [letter, czech] of Object.entries(letters ?? {})) {
+        const words = getWordSuggestions(categoryId, letter);
+        for (const word of (czech ?? []).slice(0, MAX_SUGGESTIONS)) {
+          expect(words).toContain(word);
+        }
+      }
+    }
+  });
+
+  it('pořadí je náhodné (mění se podle náhody)', () => {
+    const first = getWordSuggestions('mesto', 'P', () => 0);
+    const second = getWordSuggestions('mesto', 'P', () => 0.99);
+    expect(first).not.toEqual(second);
+  });
+
+  it('ruční seznam doplní i slova, která automatická data nemají', () => {
+    expect(getWordSuggestions('jmeno', 'A')).toContain('Adam');
   });
 
   it('vrací prázdné pole pro neznámou kategorii', () => {
@@ -67,11 +83,9 @@ describe('slovní zásoba', () => {
   });
 
   it('klíče v datech jsou jen platná písmena z balíčku', () => {
-    const allKeys = [...Object.keys(CURATED_WORDS), ...Object.keys(AUTO_WORDS)];
-    for (const key of allKeys) {
-      const maps = [CURATED_WORDS[key], AUTO_WORDS[key]];
-      for (const map of maps) {
-        for (const letter of Object.keys(map ?? {})) {
+    for (const data of [CURATED_WORDS, AUTO_WORDS, CZECH_WORDS]) {
+      for (const categoryId of Object.keys(data)) {
+        for (const letter of Object.keys(data[categoryId] ?? {})) {
           expect(LETTERS).toContain(letter);
         }
       }

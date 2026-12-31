@@ -51,7 +51,7 @@ export function DrawnScreen({
           <LetterBadge letter={selectedLetter} size="md" />
           <View style={styles.detailTitles}>
             <Text style={text.h2}>Písmeno {selectedLetter}</Text>
-            <Text style={text.small}>nápověda slov podle kategorií</Text>
+            <Text style={text.small}>náhodný výběr slov podle kategorií</Text>
           </View>
         </View>
 
@@ -102,7 +102,7 @@ export function DrawnScreen({
       <View style={styles.hero}>
         <Text style={text.h1}>Vylosovaná písmena</Text>
         <Text style={styles.heroSub}>
-          Klikni na písmeno a uvidíš nápovědu slov pro každou kategorii.
+          Klikni na písmeno a uvidíš náhodný výběr slov pro každou kategorii.
         </Text>
       </View>
 
